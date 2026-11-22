@@ -42,6 +42,7 @@ final class SitemapController extends ControllerBase {
       $origin . '/musikkteori',
       $origin . '/verktoy',
       $origin . '/musikk-i-praksis',
+      $origin . '/musikk-i-perspektiv',
     ];
     $lastmod = [];
     $anonymous = new AnonymousUserSession();

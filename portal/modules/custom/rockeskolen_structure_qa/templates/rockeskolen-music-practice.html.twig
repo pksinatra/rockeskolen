@@ -1,6 +1,6 @@
 <div class="rs-practice">
   <header class="rs-practice__intro">
-    <p class="rs-practice__lead">Praktiske guider om å skrive, produsere, gi ut og dele musikk – og om rettighetene og økonomien som følger med.</p>
+    <p class="rs-practice__lead">{{ lead ?: 'Praktiske guider om å skrive, produsere, gi ut og dele musikk – og om rettighetene og økonomien som følger med.' }}</p>
   </header>
 
   {# Keep a single series rendering, but prioritize results on filtered pages. #}
@@ -8,16 +8,22 @@
   {% if series %}
     <section class="rs-practice__section" aria-labelledby="rs-practice-series-title">
       <div class="rs-practice__section-heading">
-        <p class="rs-practice__eyebrow">Følg en serie</p>
-        <h2 id="rs-practice-series-title">Artikkelserier</h2>
+        <p class="rs-practice__eyebrow">{{ learning_paths ? 'Start her' : 'Følg en serie' }}</p>
+        <h2 id="rs-practice-series-title">{{ learning_paths ? 'Læringsstier' : 'Artikkelserier' }}</h2>
       </div>
       <div class="rs-practice__series-grid">
         {% for item in series %}
           <article class="rs-practice-series-card">
             <div>
-              <p class="rs-practice-series-card__meta">{{ item.count_label }}</p>
+              {% if not item.path %}<p class="rs-practice-series-card__meta">{{ item.count_label }}</p>{% endif %}
               <h3><a href="{{ item.url }}">{{ item.name }}</a></h3>
               {% if item.description %}<p>{{ item.description }}</p>{% endif %}
+              {% if item.path %}
+                <div class="rs-theory-path rs-practice-path"><div class="field-content">
+                  <p class="rs-theory-path__meta"><span class="rs-theory-path__label">Læringssti</span> {{ item.path.meta }}</p>
+                  <a class="rs-theory-path__start" href="{{ item.path.first_url }}"><span>Start med del 1</span> {{ item.path.first_title }}</a>
+                </div></div>
+              {% endif %}
             </div>
             <a class="rs-practice-series-card__cta" href="{{ item.url }}">Se hele serien <span aria-hidden="true">→</span></a>
           </article>
@@ -31,13 +37,14 @@
     {{ series_markup }}
   {% endif %}
 
+  {% if categories %}
   <section class="rs-practice__section" aria-labelledby="rs-practice-topics-title">
     <div class="rs-practice__section-heading">
       <p class="rs-practice__eyebrow">Utforsk</p>
       <h2 id="rs-practice-topics-title">Temaer</h2>
     </div>
     <nav class="rs-practice__filters" aria-label="Filtrer artikler etter tema">
-      <a class="rs-practice-filter{{ active_category ? '' : ' is-active' }}" href="{{ path('rockeskolen_structure_qa.music_practice') }}"{% if not active_category %} aria-current="page"{% endif %}>Alle temaer</a>
+      <a class="rs-practice-filter{{ active_category ? '' : ' is-active' }}" href="{{ base_path ?: path('rockeskolen_structure_qa.music_practice') }}"{% if not active_category %} aria-current="page"{% endif %}>Alle temaer</a>
       {% for category in categories %}
         <a class="rs-practice-filter{{ category.active ? ' is-active' : '' }}" href="{{ category.url }}"{% if category.active %} aria-current="page"{% endif %}>
           <span>{{ category.name }}</span><span class="rs-practice-filter__count">{{ category.count }}</span>
@@ -45,7 +52,9 @@
       {% endfor %}
     </nav>
   </section>
+  {% endif %}
 
+  {% if not learning_paths %}
   <section class="rs-practice__section" aria-labelledby="rs-practice-articles-title">
     <div class="rs-practice__section-heading rs-practice__section-heading--articles">
       <div>
@@ -63,6 +72,7 @@
       <p class="rs-practice__empty">{{ empty }}</p>
     {% endif %}
   </section>
+  {% endif %}
 
   {% if active_category %}
     {{ series_markup }}
