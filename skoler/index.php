@@ -41,30 +41,6 @@ require_once dirname(__DIR__) . '/includes/meta.php';
       <p class="pilot-note">Deltakelse avtales direkte med hver skole.</p>
     </section>
 
-    <section class="section school-section" aria-labelledby="school-value">
-      <div class="section-head">
-        <div>
-          <p class="eyebrow">I undervisningen</p>
-          <h2 id="school-value">Fra forklaring til lyd.</h2>
-          <p>Elevene kan se, høre og prøve sammenhengen mellom teori, instrument og egen musikkskaping. Musikkportalen fungerer på mobil og datamaskin, i timen og mellom timene.</p>
-        </div>
-      </div>
-      <div class="value-grid">
-        <article class="value">
-          <h3>Spill</h3>
-          <p>Akkorder, skalaer, stemming og visuelle instrumentverktøy som gir rask respons.</p>
-        </article>
-        <article class="value">
-          <h3>Forstå</h3>
-          <p>Musikkteori, instrumentleksikon og komponister forklart i en praktisk sammenheng.</p>
-        </article>
-        <article class="value">
-          <h3>Skap</h3>
-          <p>Låtidéer, akkordrekker og øvelser som hjelper eleven videre fra tanke til musikk.</p>
-        </article>
-      </div>
-    </section>
-
     <section class="section school-section" id="startpunkter" aria-labelledby="school-start">
       <div class="section-head">
         <div>
@@ -140,50 +116,12 @@ require_once dirname(__DIR__) . '/includes/meta.php';
       <p class="start-more">Til fordypning: <a href="https://portal.rockeskolen.com/taxonomy/term/78">Frekvenser</a> og <a href="https://portal.rockeskolen.com/node/229">kirketonearter</a>. Til praksis: <a href="https://portal.rockeskolen.com/artikkelserie/114">På bølgelengde – om samspill</a>, <a href="https://portal.rockeskolen.com/artikkelserie/110">Låtskriving – fra idé til ferdig låt</a> og testen <a href="https://portal.rockeskolen.com/tester/gi-ut-din-egen-musikk">Gi ut din egen musikk</a>. Se også <a href="https://portal.rockeskolen.com/musikkteori">alle læringsstiene</a> og <a href="https://portal.rockeskolen.com/verktoy">alle verktøyene</a>.</p>
     </section>
 
-    <section class="section school-section" aria-labelledby="pilot-how">
-      <div class="section-head">
-        <div>
-          <p class="eyebrow">Slik fungerer piloten</p>
-          <h2 id="pilot-how">Vi følger dere tett i starten.</h2>
-          <p>Musikkportalen er ny for dere, så vi bruker litt ekstra tid sammen i oppstarten. Etter det bruker dere den som en vanlig del av undervisningen. Finner dere feil eller noe som ikke fungerer, vil vi gjerne høre det.</p>
-        </div>
-      </div>
-    </section>
-
-    <section class="pilot-panel" aria-labelledby="pilot-includes">
-      <div>
-        <p class="eyebrow">Dette får pilotskolen</p>
-        <h2 id="pilot-includes">En pilot med tett oppfølging.</h2>
-      </div>
-      <ul class="check-list">
-        <li>Tilgang for avtalt lærer og elevgruppe ut skoleåret</li>
-        <li>FEIDE-innlogging der skolen bruker FEIDE</li>
-        <li>Et kort digitalt oppstartsmøte og oppfølging i startfasen</li>
-        <li><a href="#startpunkter">Anbefalte startpunkter for undervisningen</a></li>
-        <li>Direkte support og mulighet til å påvirke videre utvikling</li>
-        <li>Evaluering etter prøvemånedene</li>
-      </ul>
-    </section>
-
-    <section class="section school-section" aria-labelledby="pilot-fit">
-      <div class="section-head">
-        <div>
-          <p class="eyebrow">Hvem passer piloten for?</p>
-          <h2 id="pilot-fit">Lærere som vil prøve i praksis.</h2>
-          <p>Piloten passer for grunnskole, videregående skole, kulturskole, musikkskole og andre undervisningsmiljøer som arbeider med musikk. Dere trenger ikke innføre et nytt komplett skolesystem.</p>
-        </div>
-      </div>
+    <section class="section school-section" aria-labelledby="pilot-contact">
       <div class="article-card school-copy">
-        <h3>Slik kommer dere i gang</h3>
-        <ol>
-          <li>Send oss noen linjer om skolen, elevgruppen og hva dere vil bruke musikkportalen til.</li>
-          <li>Vi avklarer tilgang, FEIDE og oppstart i januar.</li>
-          <li>Læreren prøver musikkportalen med gruppen og gir kort tilbakemelding.</li>
-        </ol>
-        <p>Piloten har manuell oppfølging. Klasseadministrasjon, vurdering og et komplett LMS er ikke en del av piloten.</p>
+        <h2 id="pilot-contact">Vil dere være med?</h2>
+        <p>Ta kontakt, så avtaler vi resten.</p>
         <div class="actions">
           <a class="button primary" href="mailto:post@rockeskolen.com?subject=Interesse%20for%20Rockeskolens%20skolepilot">Meld interesse</a>
-          <a class="button secondary" href="https://portal.rockeskolen.com/user/login">Prøv innlogging</a>
         </div>
       </div>
     </section>
