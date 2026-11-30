@@ -1,0 +1,9 @@
+{% set share_url = url('<current>')|render|striptags|trim %}
+<section class="share-node">
+  <h4 class="share-node-title"><i class="ficon-share" aria-hidden="true"></i> {{ "Share This Page"|t }}</h4>
+  <ul class="icons">
+    <li><a href="https://www.facebook.com/sharer/sharer.php?u={{ share_url|url_encode }}" target="_blank" rel="noopener noreferrer" aria-label="Del på Facebook (åpnes i ny fane)"><i class="ficon-facebook" aria-hidden="true"></i></a></li>
+    <li><a href="https://twitter.com/share?url={{ share_url|url_encode }}&amp;text={{ node.label|url_encode }}" target="_blank" rel="noopener noreferrer" aria-label="Del på X (åpnes i ny fane)"><i class="ficon-twitter" aria-hidden="true"></i></a></li>
+    <li><a href="https://www.linkedin.com/shareArticle?mini=true&amp;url={{ share_url|url_encode }}&amp;title={{ node.label|url_encode }}" target="_blank" rel="noopener noreferrer" aria-label="Del på LinkedIn (åpnes i ny fane)"><i class="ficon-linkedin" aria-hidden="true"></i></a></li>
+  </ul>
+</section> <!-- /.share-node -->
