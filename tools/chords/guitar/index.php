@@ -159,7 +159,7 @@
   <?php rs_updated_help('guitar-chords'); ?>
 <p>Rockeskolen © 2026 OVERTONE WORKS AS</p>
   <!-- Tone.js from CDN -->
-  <script src="https://unpkg.com/tone@latest/build/Tone.js"></script>
+  <script src="https://unpkg.com/tone@15.1.22/build/Tone.js"></script>
 
   <!-- Stable full UI (clone of Beta Final + inlays/harmonics) -->
   <script src="./ui.js?v=20261027-1"></script>

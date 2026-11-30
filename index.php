@@ -1,3 +1,46 @@
+<?php
+// .htaccess sender alle stier som ikke finnes hit (gamle WordPress-permalenker).
+// Bare selve forsiden skal svare 200; alt annet får en ekte 404 med lenker videre.
+$rsPath = parse_url($_SERVER['REQUEST_URI'] ?? '/', PHP_URL_PATH) ?: '/';
+if ($rsPath !== '/' && $rsPath !== '/index.php') {
+    http_response_code(404);
+    header('X-Robots-Tag: noindex');
+?>
+<!doctype html>
+<html lang="no">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Side ikke funnet | Rockeskolen</title>
+  <meta name="robots" content="noindex">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/includes/front.css?v=20261109-3">
+</head>
+<body class="rs-front">
+<?php include __DIR__ . '/includes/front-header.php'; ?>
+  <main>
+    <section class="f-hero" aria-labelledby="f-title">
+      <div class="f-wrap" style="display:block">
+        <p class="f-kicker">404</p>
+        <h1 id="f-title">Side ikke funnet</h1>
+        <p class="f-hero-lead">Adressen finnes ikke, eller siden er flyttet.</p>
+        <p style="display:flex;flex-wrap:wrap;gap:12px;margin-top:24px">
+          <a class="f-button" href="/">Til forsiden</a>
+          <a class="f-button f-button--ghost" href="https://portal.rockeskolen.com">Musikkportalen</a>
+          <a class="f-button f-button--ghost" href="https://portal.rockeskolen.com/verktoy">Verktøy</a>
+          <a class="f-button f-button--ghost" href="mailto:post@rockeskolen.com">Kontakt</a>
+        </p>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
+<?php
+    exit;
+}
+?>
 <!doctype html>
 <html lang="no">
 <head>
