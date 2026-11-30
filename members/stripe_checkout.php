@@ -10,9 +10,11 @@ require_once __DIR__ . '/../vendor/stripe/init.php';
 \Stripe\Stripe::setApiKey(CHORDLINK_STRIPE_SECRET_KEY);
 
 
+// Produksjonsprisene er standard. En testinstallasjon med Stripe-testnøkler
+// setter egne test-priser og egen adresse i config.local.php.
 $PRICE = [
-  'vip_monthly' => 'price_1UDt9UQ77UW38jdQaDYKvQG6',
-  'vip_yearly'  => 'price_1T3hG4Q77UW38jdQ8oHncOeq',
+  'vip_monthly' => getenv('CHORDLINK_STRIPE_PRICE_VIP_MONTHLY') ?: 'price_1UDt9UQ77UW38jdQaDYKvQG6',
+  'vip_yearly'  => getenv('CHORDLINK_STRIPE_PRICE_VIP_YEARLY') ?: 'price_1T3hG4Q77UW38jdQ8oHncOeq',
 ];
 
 $type = $_POST['type'] ?? $_GET['type'] ?? ($_SESSION['pending_checkout']['type'] ?? '');
@@ -51,7 +53,7 @@ if ($u) {
 
 $mode = 'subscription';
 
-$base = 'https://rockeskolen.com';
+$base = rtrim(getenv('ROCKESKOLEN_PUBLIC_BASE_URL') ?: 'https://rockeskolen.com', '/');
 
 $successUrl = $base . "/members/stripe_complete.php?session_id={CHECKOUT_SESSION_ID}";
 $cancelUrl  = $base . "/members/upgrade.php?cancel=1";
