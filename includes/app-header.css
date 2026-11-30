@@ -57,9 +57,17 @@
 }
 
 .rk-app-header__account{
-  background:linear-gradient(90deg,#ff0000,#cc0000);
-  border-color:rgba(255,255,255,.14) !important;
-  box-shadow:0 10px 24px rgba(255,0,0,.18);
+  border-color:rgba(255,255,255,.28) !important;
+}
+
+.rk-app-header__vip{
+  background:#e5383b;
+  border-color:#e5383b !important;
+  color:#fff !important;
+}
+
+.rk-app-header__vip:hover{
+  background:#c92d30 !important;
 }
 
 @media (max-width:720px){

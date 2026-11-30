@@ -53,12 +53,17 @@ const PRO_EXTENSIONS = new Set(Array.from(extSelect.options, opt => opt.value).f
 function ensureProBox() {
   if (document.getElementById("proBox")) return;
 
-  const a = document.createElement("a");
+  const useLock = !!window.RSVipLock;
+  const a = document.createElement(useLock ? "div" : "a");
   a.id = "proBox";
-  a.href = UPGRADE_URL;
+  if (!useLock) {
+    a.href = UPGRADE_URL;
     a.target = "_top";
-  a.className = "pro-cta"; // 👈 viktig: gjenbruk felles stil
-  a.setAttribute("role", "button");
+    a.className = "pro-cta"; // 👈 viktig: gjenbruk felles stil
+    a.setAttribute("role", "button");
+  } else {
+    a.style.margin = "0 0 14px";
+  }
   a.style.display = "none";
 
   const card = document.querySelector(".card") || document.body;
@@ -70,7 +75,9 @@ function showProBox(name) {
   const box = document.getElementById("proBox");
   if (!box) return;
 
-  box.innerHTML = `
+  box.innerHTML = window.RSVipLock
+    ? window.RSVipLock.html({ item: name, kind: "chord" })
+    : `
     <strong>VIP only:</strong> <strong>${name}</strong> is available with VIP.
     Choose a free option, or
     <span class="pro-cta-sub">upgrade to VIP to unlock all features</span>.

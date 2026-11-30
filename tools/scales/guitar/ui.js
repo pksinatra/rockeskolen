@@ -608,7 +608,9 @@ if(!isScaleAllowed(scaleKey)){
   </a>
   `);
 
-wrap.innerHTML = `
+wrap.innerHTML = window.RSVipLock
+  ? `<div style="padding:16px">${window.RSVipLock.html({ item: formatNote(root) + " " + scaleName, kind: "scale" })}</div>`
+  : `
   <div class="msg">
     🔒 The <strong>${formatNote(root)} ${scaleName}</strong> scale
     is only available for VIP members<br><br>

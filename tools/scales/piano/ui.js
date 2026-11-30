@@ -368,7 +368,9 @@ btn.addEventListener('click', () => {
   const el = document.getElementById("scaleProMsg");
   if (!el) return;
 
-  el.innerHTML = `
+  el.innerHTML = window.RSVipLock
+    ? window.RSVipLock.html({ item: sc.name, kind: "scale" })
+    : `
     <a class="pro-cta" href="/members/upgrade.php" target="_top">
       <strong>VIP only:</strong> <strong>${sc.name}</strong> is available with VIP.
       Choose a free option, or

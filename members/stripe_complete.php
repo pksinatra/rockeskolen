@@ -22,6 +22,7 @@ $drupalLinked = false;
 $needsPassword = false;
 $reference = substr($sessionId, -10);
 $portalUrl = '/members/portal.php';
+$toolReturn = null;
 
 try {
     $checkout = \Stripe\Checkout\Session::retrieve($sessionId);
@@ -54,6 +55,12 @@ try {
     unset($_SESSION['portal_destination']);
     if (is_string($portalDestination) && $portalDestination !== '') {
         $portalUrl = '/members/portal.php?destination=' . rawurlencode($portalDestination);
+    }
+    // Tilbake til verktøyet kjøpet startet fra (satt av upgrade.php?return=/tools/...).
+    $toolReturn = $_SESSION['tool_return'] ?? null;
+    unset($_SESSION['tool_return']);
+    if (!is_string($toolReturn) || !str_starts_with($toolReturn, '/tools/')) {
+        $toolReturn = null;
     }
 
     $link = $pdo->prepare('SELECT drupal_uid FROM chordlink_drupal_links WHERE user_id = ? LIMIT 1');
@@ -120,7 +127,8 @@ catch (Throwable $exception) {
       </div>
 
       <div class="activation-actions">
-        <a class="btn primary" href="<?php echo htmlspecialchars($portalUrl, ENT_QUOTES, 'UTF-8'); ?>">Åpne og koble portalen</a>
+        <?php if ($toolReturn !== null): ?><a class="btn primary" href="<?php echo htmlspecialchars($toolReturn, ENT_QUOTES, 'UTF-8'); ?>">Tilbake til verktøyet</a><?php endif; ?>
+        <a class="btn<?php echo $toolReturn === null ? ' primary' : ''; ?>" href="<?php echo htmlspecialchars($portalUrl, ENT_QUOTES, 'UTF-8'); ?>">Åpne og koble portalen</a>
         <a class="btn" href="/members/account.php">Se medlemskapet</a>
         <?php if ($needsPassword): ?><a class="btn ghost" href="/members/forgot.php">Send ny passordlenke</a><?php endif; ?>
       </div>

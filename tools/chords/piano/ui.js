@@ -189,7 +189,11 @@ function showProNotice(qualKey){
   const v = QUAL[qualKey];
   const name = v ? v.name : qualKey;
 
-  el.innerHTML = `
+  const rootSel = document.getElementById("root");
+  const rootName = rootSel && rootSel.value ? rootSel.options[rootSel.selectedIndex].text.split("/")[0] : "";
+  el.innerHTML = window.RSVipLock
+    ? window.RSVipLock.html({ item: rootName + name, kind: "chord" })
+    : `
     <a class="pro-cta pro-cta--promo" href="/members/upgrade.php" target="_top">The chord <strong>${name}</strong> is available with VIP. You can choose another chord, or <span class="pro-cta-sub">upgrade to VIP to unlock all features</span>.    </a>
   `;
 

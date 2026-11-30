@@ -32,7 +32,7 @@
         feature: 'Denne funksjonen er med i VIP'
       },
       benefits: [
-        'Alle 37 akkordtyper, også m7, dim, sus2 og utvidede akkorder',
+        'Alle akkordtyper i piano- og gitarakkorder, også dim, aug og utvidede akkorder',
         'Alle 38 skalaer på piano og gitar',
         'Alle nivåer i Monsterprøven og alle VIP-artiklene i musikkportalen'
       ],
@@ -49,7 +49,7 @@
         feature: 'This feature is part of VIP'
       },
       benefits: [
-        'All 37 chord types, including m7, dim, sus2 and extended chords',
+        'Every chord type in piano and guitar chords, including dim, aug and extended chords',
         'All 38 scales on piano and guitar',
         'Every level in Monsterprøven and all VIP articles in the music portal'
       ],
