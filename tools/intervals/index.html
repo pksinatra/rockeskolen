@@ -399,8 +399,7 @@
     <section data-module-panel="scale-degrees" hidden>
       <nav class="card mode-nav" aria-label="Scale degree mode" data-i18n-aria="scaleModeNavAria">
         <button class="mode-tab active" data-scale-mode="learn" aria-pressed="true"><strong data-i18n="scaleLearn">Learn</strong><span data-i18n="scaleLearnHint">Hear and sing every degree</span></button>
-        <button class="mode-tab" data-scale-mode="practice" aria-pressed="false"><strong data-i18n="scalePractice">Practice</strong><span data-i18n="scalePracticeHint">Choose which degrees to train</span></button>
-        <button class="mode-tab" data-scale-mode="quiz" aria-pressed="false"><strong data-i18n="scaleQuiz">Quiz</strong><span data-i18n="scaleQuizHint">Ten questions without hints</span></button>
+        <button class="mode-tab" data-scale-mode="quiz" aria-pressed="false"><strong data-i18n="scaleQuiz">Quiz</strong><span data-i18n="scaleQuizHint">Ten questions on the degrees you choose</span></button>
       </nav>
 
       <section class="card" data-scale-panel="learn">
@@ -422,16 +421,11 @@
         <article class="description"><div class="mode-kicker" data-i18n="singIt">Sing it</div><p data-i18n="scaleSingGuidance">Listen first, then sing the tonic and target degree yourself. Practise in several keys so the degree remains recognizable after transposition.</p></article>
       </section>
 
-      <section class="card" data-scale-panel="practice" hidden>
-        <div class="section-title"><h2 data-i18n="scalePracticeTitle">Practise scale degrees</h2><span class="hint" data-i18n="scalePracticeSubtitle">Immediate feedback and optional hints</span></div>
-        <div class="controls"><label><span data-i18n="keyLabel">Key</span><select id="scalePracticeKey"></select></label><button id="establishScalePractice" data-i18n="playTonalContext">Establish key</button><button class="primary" id="startScalePractice" data-i18n="startPractice">Start practice</button><button id="repeatScalePractice" disabled data-i18n="repeatTarget">Repeat question</button><button id="hintScalePractice" disabled data-i18n="playHint">Hint: play scale</button><button id="compareScalePractice" disabled data-i18n="compareAnswers">Compare answers</button></div>
-        <p class="small" data-i18n="choosePracticeDegrees">Choose the degrees to include:</p><div class="degree-buttons" id="practiceDegreeToggles"></div>
-        <div class="quiz-panel" style="margin-top:16px"><div class="round" id="scalePracticeRound">—</div><p class="small" id="scalePracticeHelp" data-i18n="practiceReady">Choose degrees, then start practice.</p><div class="degree-buttons" id="scalePracticeAnswers"></div><div class="feedback" id="scalePracticeFeedback"></div><p class="session-errors" id="scalePracticeErrors"></p></div>
-      </section>
-
       <section class="card" data-scale-panel="quiz" hidden>
-        <div class="section-title"><h2 data-i18n="scaleQuizTitle">Scale degree quiz</h2><span class="hint" data-i18n="scaleQuizSubtitle">10 questions · major keys</span></div>
-        <div class="quiz-main"><div class="quiz-panel"><div class="round" id="scaleQuizRound" data-i18n="ready">Ready?</div><p class="small" id="scaleQuizHelp" data-i18n="scaleQuizReady">Start the quiz, listen to the key and identify the target degree.</p><div class="controls"><button class="primary" id="startScaleQuiz" data-i18n="startQuiz">Start quiz</button><button id="repeatScaleQuiz" disabled data-i18n="repeatQuestion">Replay question</button><button id="nextScaleQuiz" disabled data-i18n="next">Next</button></div><div class="feedback" id="scaleQuizFeedback"></div><div class="scale-result" id="scaleQuizResult" hidden></div></div><div class="quiz-panel"><div class="eyebrow" data-i18n="chooseDegree">Choose scale degree</div><div class="degree-buttons" id="scaleQuizAnswers" style="margin-top:12px"></div></div></div>
+        <div class="section-title"><h2 data-i18n="scaleQuizTitle">Scale degree quiz</h2><span class="hint" data-i18n="scaleQuizSubtitle">10 questions · optional hints</span></div>
+        <div class="controls"><label><span data-i18n="keyLabel">Key</span><select id="scaleQuizKey"></select></label><button id="establishScaleQuiz" data-i18n="playTonalContext">Establish key</button><button class="primary" id="startScaleQuiz" data-i18n="startQuiz">Start quiz</button><button id="repeatScaleQuiz" disabled data-i18n="repeatTarget">Repeat question</button><button id="hintScaleQuiz" disabled data-i18n="playHint">Hint: play scale</button><button id="compareScaleQuiz" disabled data-i18n="compareAnswers">Compare answers</button><button id="nextScaleQuiz" disabled data-i18n="next">Next</button></div>
+        <p class="small" data-i18n="choosePracticeDegrees">Choose the degrees to include:</p><div class="degree-buttons" id="scaleQuizDegreeToggles"></div>
+        <div class="quiz-panel" style="margin-top:16px"><div class="round" id="scaleQuizRound" data-i18n="ready">Ready?</div><p class="small" id="scaleQuizHelp" data-i18n="scaleQuizReady">Choose degrees, then start the quiz.</p><div class="degree-buttons" id="scaleQuizAnswers"></div><div class="feedback" id="scaleQuizFeedback"></div><div class="scale-result" id="scaleQuizResult" hidden></div></div>
       </section>
     </section>
 
@@ -479,7 +473,7 @@
         prototype: 'Rockeskolen', headline: 'Intervals', lead: 'Explore and understand musical intervals — then test your ear in the quiz.',
         latestResult: 'Latest result', startScoreHint: 'Start a quiz to get your score.', jumpQuiz: 'Open interval quiz', languageLabel: 'Language', languageEnglish: 'English', languageNorwegian: 'Norsk',
         modeLearn: 'Explore & learn', modeLearnHint: 'Find and understand intervals', modeIllustrate: 'Illustration', modeIllustrateHint: 'Generate graphics for articles', modeQuiz: 'Quiz', modeQuizHint: 'Test your musical ear', modeNavAria: 'Choose tool mode',
-        moduleNavAria: 'Choose learning module', moduleIntervals: 'Intervals', moduleIntervalsHint: 'Distance between two pitches', moduleScaleDegrees: 'Scale Degrees', moduleScaleDegreesHint: "A note's position within a key", moduleHarmonicContext: 'Harmonic Context', moduleHarmonicContextHint: 'A scale degree over changing chords', melodyNote: 'Melody note', melodyOctave: 'Octave', chordLabel: 'Chord', selectedMelody: 'Selected melody note', selectedChord: 'Selected chord', noteFunction: 'Note function', keyAnalysis: 'Key & Harmonic Analysis', advancedOptions: 'Advanced Options', melodyScaleDegree: 'Melody scale degree', romanChord: 'Roman chord', chromaticNote: 'Chromatic note', notDiatonic: 'No diatonic Roman numeral', harmonicModeNavAria: 'Choose harmonic context mode', harmonicExplore: 'Explore', harmonicExploreHint: 'Keep the melody, change the harmony', harmonicQuiz: 'Quiz', harmonicQuizHint: 'Find the scale degree, not the chord tone', harmonicExploreTitle: 'Explore harmonic context', harmonicExploreSubtitle: 'The scale degree stays fixed when the chord changes', harmonicPrinciple: 'A scale degree belongs to the key. Its relationship to the chord can change without changing its scale degree.', melodyDegree: 'Melody degree', chordRoot: 'Chord root', chordQuality: 'Chord quality', inversion: 'Inversion', rootPosition: 'Root position', firstInversion: 'First inversion', secondInversion: 'Second inversion', playMelody: 'Play melody note', playChord: 'Play chord', playTogether: 'Play together', changeChord: 'Change chord, keep melody', replayExample: 'Replay example', currentKey: 'Current key', melodyAndDegree: 'Melody · scale degree', currentChord: 'Current chord', chordRelationship: 'Relationship to chord root', legendMelody: 'Melody note · dashed', legendChord: 'Chord note · solid', legendShared: 'Shared note · double', diatonicHarmony: 'Diatonic harmony', borrowedHarmony: 'Borrowed or chromatic harmony', chordTone: 'Chord tone', nonChordTone: 'Non-chord tone', harmonicQuizTitle: 'Harmonic context quiz', harmonicQuizSubtitle: '10 questions · identify the scale degree in the key', harmonicQuizReady: "Listen to the established key, chord and melody note. Identify the melody note's scale degree in the key.", difficulty: 'Difficulty', difficultyEasy: 'Easy', difficultyMedium: 'Medium', difficultyAdvanced: 'Advanced', harmonicFeedback: '{degree} · {note} over {chord}: {relationship} ({classification}).', difficultContexts: 'Difficult chord contexts', suggestedPractice: 'Suggested degrees to practise', qualityMajor: 'Major', qualityMinor: 'Minor', qualityDiminished: 'Diminished', qualitySus2: 'Sus2', qualitySus4: 'Sus4', qualityAdd9: 'Add9', qualityMajor7: 'Major seventh', qualityMinor7: 'Minor seventh', qualityDominant7: 'Dominant seventh', relationRoot: 'Root', relationMinorSecond: 'Minor second', relationMajorSecond: 'Major second / ninth', relationMinorThird: 'Minor third', relationMajorThird: 'Major third', relationPerfectFourth: 'Perfect fourth / eleventh', relationTritone: 'Tritone', relationPerfectFifth: 'Perfect fifth', relationMinorSixth: 'Minor sixth', relationMajorSixth: 'Major sixth / thirteenth', relationMinorSeventh: 'Minor seventh', relationMajorSeventh: 'Major seventh', scaleModeNavAria: 'Choose scale degree mode', scaleLearn: 'Learn', scaleLearnHint: 'Hear and sing every degree', scalePractice: 'Practice', scalePracticeHint: 'Choose which degrees to train', scaleQuiz: 'Quiz', scaleQuizHint: 'Ten questions without hints',
+        moduleNavAria: 'Choose learning module', moduleIntervals: 'Intervals', moduleIntervalsHint: 'Distance between two pitches', moduleScaleDegrees: 'Scale Degrees', moduleScaleDegreesHint: "A note's position within a key", moduleHarmonicContext: 'Harmonic Context', moduleHarmonicContextHint: 'A scale degree over changing chords', melodyNote: 'Melody note', melodyOctave: 'Octave', chordLabel: 'Chord', selectedMelody: 'Selected melody note', selectedChord: 'Selected chord', noteFunction: 'Note function', keyAnalysis: 'Key & Harmonic Analysis', advancedOptions: 'Advanced Options', melodyScaleDegree: 'Melody scale degree', romanChord: 'Roman chord', chromaticNote: 'Chromatic note', notDiatonic: 'No diatonic Roman numeral', harmonicModeNavAria: 'Choose harmonic context mode', harmonicExplore: 'Explore', harmonicExploreHint: 'Keep the melody, change the harmony', harmonicQuiz: 'Quiz', harmonicQuizHint: 'Find the scale degree, not the chord tone', harmonicExploreTitle: 'Explore harmonic context', harmonicExploreSubtitle: 'The scale degree stays fixed when the chord changes', harmonicPrinciple: 'A scale degree belongs to the key. Its relationship to the chord can change without changing its scale degree.', melodyDegree: 'Melody degree', chordRoot: 'Chord root', chordQuality: 'Chord quality', inversion: 'Inversion', rootPosition: 'Root position', firstInversion: 'First inversion', secondInversion: 'Second inversion', playMelody: 'Play melody note', playChord: 'Play chord', playTogether: 'Play together', changeChord: 'Change chord, keep melody', replayExample: 'Replay example', currentKey: 'Current key', melodyAndDegree: 'Melody · scale degree', currentChord: 'Current chord', chordRelationship: 'Relationship to chord root', legendMelody: 'Melody note · dashed', legendChord: 'Chord note · solid', legendShared: 'Shared note · double', diatonicHarmony: 'Diatonic harmony', borrowedHarmony: 'Borrowed or chromatic harmony', chordTone: 'Chord tone', nonChordTone: 'Non-chord tone', harmonicQuizTitle: 'Harmonic context quiz', harmonicQuizSubtitle: '10 questions · identify the scale degree in the key', harmonicQuizReady: "Listen to the established key, chord and melody note. Identify the melody note's scale degree in the key.", difficulty: 'Difficulty', difficultyEasy: 'Easy', difficultyMedium: 'Medium', difficultyAdvanced: 'Advanced', harmonicFeedback: '{degree} · {note} over {chord}: {relationship} ({classification}).', difficultContexts: 'Difficult chord contexts', suggestedPractice: 'Suggested degrees to practise', qualityMajor: 'Major', qualityMinor: 'Minor', qualityDiminished: 'Diminished', qualitySus2: 'Sus2', qualitySus4: 'Sus4', qualityAdd9: 'Add9', qualityMajor7: 'Major seventh', qualityMinor7: 'Minor seventh', qualityDominant7: 'Dominant seventh', relationRoot: 'Root', relationMinorSecond: 'Minor second', relationMajorSecond: 'Major second / ninth', relationMinorThird: 'Minor third', relationMajorThird: 'Major third', relationPerfectFourth: 'Perfect fourth / eleventh', relationTritone: 'Tritone', relationPerfectFifth: 'Perfect fifth', relationMinorSixth: 'Minor sixth', relationMajorSixth: 'Major sixth / thirteenth', relationMinorSeventh: 'Minor seventh', relationMajorSeventh: 'Major seventh', scaleModeNavAria: 'Choose scale degree mode', scaleLearn: 'Learn', scaleLearnHint: 'Hear and sing every degree', scaleQuiz: 'Quiz', scaleQuizHint: 'Ten questions on the degrees you choose',
         soundTitle: 'Sound', soundHint: 'Used in Explore & learn and Quiz', soundAria: 'Choose sound', soundWarmSynth: 'Warm synth', soundPureTone: 'Pure tone', soundBrightSynth: 'Bright synth', soundPiano: 'Sampled piano', soundGuitar: 'Sampled acoustic guitar',
         exploreTitle: 'Explore and learn', exploreHint: 'Blue = root, green = interval note', rootLabel: 'Root', rootAria: 'Select root note', accidentalLabel: 'Accidentals', accidentalAria: 'Choose sharps or flats', playbackLabel: 'Playback', playbackAria: 'Select playback mode', modeMelodic: 'Melodic up', modeHarmonic: 'Harmonic', modeDown: 'Melodic down', playSelected: 'Play selected interval', playRoot: 'Play root', intervalLegend: 'P = perfect · m = minor · M = major · A = augmented · d = diminished', selectedInterval: 'Selected interval', distance: 'Distance', currentExample: 'Current example', aboutInterval: 'About the interval', intervalDescription: '{name} spans {semitones}. Its characteristic sound is often described as {cue}. From {root}, the interval note is {target}.', earTraining: 'Ear training', referenceMelodies: 'Reference Melodies', learningGuidance: 'Listen to the interval, then think of a familiar melody that uses the same distance between two notes. Try singing the interval yourself. With practice, you will start recognizing it without needing the reference melody.', directionPractice: 'Practise ascending and descending intervals separately.', showFavorites: 'Favorites', showAll: 'Show all', ascending: 'Ascending', descending: 'Descending', repeated: 'Repeated notes', playIntervalRef: 'Play interval', playReferenceInterval: 'Play reference interval', favorite: 'Favorite', unfavorite: 'Remove favorite', intervalLocation: 'Interval location', intervalOnly: 'Plays the verified two-note interval; no song recording or transcription is used.', noVerifiedReferences: 'Verified references for this interval are still being researched.',
         illustrateTitle: 'Generate an interval illustration', illustrateHint: 'SVG for Rockeskolen articles and teaching material', illustrationRoot: 'Root note', illustrationInterval: 'Interval', illustrationTheme: 'Style', illustrationLabels: 'Labels', themeLight: 'Light', themeDark: 'Dark', themeTransparent: 'Transparent', labelsFull: 'Notes + interval', labelsNotes: 'Notes only', labelsNone: 'No labels', downloadSvg: 'Download SVG', copySvg: 'Copy SVG', copiedSvg: 'SVG copied', generatorHelp: 'Scalable and ready to place in an article.', downloadedSvg: 'SVG downloaded.',
@@ -1081,8 +1075,8 @@
     }
 
     const ScaleDegrees = window.ChordLinkScaleDegrees;
-    let scalePractice = { active: false, round: 0, answered: false, current: null, picked: null, errors: {} };
-    let scaleQuiz = { active: false, round: 0, score: 0, answered: false, current: null, answers: [] };
+    const SCALE_QUIZ_ROUNDS = 10;
+    let scaleQuiz = { active: false, round: 0, score: 0, answered: false, current: null, picked: null, answers: [] };
 
     function scaleDegreeName(number) { return t(`degreeName${number}`); }
     function selectedScaleKey(selectId) { return ScaleDegrees.keyById($(selectId).value); }
@@ -1180,8 +1174,8 @@
       });
     }
 
-    function chosenPracticeDegrees() {
-      return [...$('practiceDegreeToggles').querySelectorAll('[aria-pressed="true"]')].map(button => Number(button.dataset.degree));
+    function chosenQuizDegrees() {
+      return [...$('scaleQuizDegreeToggles').querySelectorAll('[aria-pressed="true"]')].map(button => Number(button.dataset.degree));
     }
 
     function renderScaleAnswers(containerId, state, answerHandler) {
@@ -1191,114 +1185,91 @@
 
     function makeScaleQuestion(key, degreeNumber) { return { key, degreeNumber, tonic: ScaleDegrees.tonicMidi(key), target: ScaleDegrees.degreeMidi(key, degreeNumber) }; }
 
-    function playScaleQuestion(question) {
-      clearScaleHighlights();
-      playScaleSequence([...ScaleDegrees.tonalContext(question.key), question.target], { visual: false, gap: .4 });
-    }
-
-    function playScalePracticeTarget(question) {
+    // Each question is the tonic followed by the target degree. The key is only
+    // established when the player asks for it, never automatically before a question.
+    function playScaleQuizTarget(question) {
       clearScaleHighlights();
       playScaleSequence([question.tonic, question.target], { visual: false, gap: .62 });
     }
 
-    function nextScalePractice() {
-      const chosen = chosenPracticeDegrees();
-      if (!chosen.length) {
-        $('scalePracticeHelp').textContent = t('selectOneDegree');
-        return;
-      }
-      scalePractice.active = true;
-      scalePractice.answered = false;
-      scalePractice.picked = null;
-      scalePractice.round++;
-      const key = selectedScaleKey('scalePracticeKey');
-      const degreeNumber = randomItem(chosen);
-      scalePractice.current = makeScaleQuestion(key, degreeNumber);
-      $('scalePracticeRound').textContent = `${t('practiceQuestion')} ${scalePractice.round}`;
-      $('scalePracticeHelp').textContent = t('identifyDegree');
-      $('scalePracticeFeedback').textContent = '';
-      $('scalePracticeFeedback').className = 'feedback';
-      $('compareScalePractice').disabled = true;
-      $('repeatScalePractice').disabled = false;
-      $('hintScalePractice').disabled = false;
-      $('startScalePractice').textContent = t('nextPractice');
-      renderScaleAnswers('scalePracticeAnswers', scalePractice, answerScalePractice);
-      playScalePracticeTarget(scalePractice.current);
+    function scaleQuizKey() {
+      return scaleQuiz.active && scaleQuiz.current ? scaleQuiz.current.key : selectedScaleKey('scaleQuizKey');
     }
 
-    function answerScalePractice(degree) {
-      if (!scalePractice.active || scalePractice.answered) return;
-      scalePractice.answered = true;
-      scalePractice.picked = degree.number;
-      const correct = degree.number === scalePractice.current.degreeNumber;
-      if (!correct) scalePractice.errors[scalePractice.current.degreeNumber] = (scalePractice.errors[scalePractice.current.degreeNumber] || 0) + 1;
-      $('scalePracticeFeedback').textContent = correct ? `${t('correctPrefix')} ${ScaleDegrees.degrees[degree.number - 1].roman} · ${scaleDegreeName(degree.number)}.` : `${t('wrongPrefix')} ${ScaleDegrees.degrees[scalePractice.current.degreeNumber - 1].roman} · ${scaleDegreeName(scalePractice.current.degreeNumber)}.`;
-      $('scalePracticeFeedback').className = `feedback ${correct ? 'good' : 'bad'}`;
-      $('scalePracticeAnswers').querySelectorAll('button').forEach(button => {
-        button.disabled = true;
-        const number = Number(button.dataset.degree);
-        if (number === scalePractice.current.degreeNumber) button.classList.add('correct');
-        if (!correct && number === degree.number) button.classList.add('wrong');
-      });
-      $('compareScalePractice').disabled = correct;
-      highlightScalePair(scalePractice.current.tonic, scalePractice.current.target);
-      const errorItems = Object.entries(scalePractice.errors).map(([number, count]) => `${ScaleDegrees.degrees[number - 1].roman}: ${count}`).join(' · ');
-      $('scalePracticeErrors').textContent = errorItems ? `${t('incorrectThisSession')}: ${errorItems}` : t('noIncorrectYet');
+    function setScaleQuizSetupLocked(locked) {
+      $('scaleQuizKey').disabled = locked;
+      $('scaleQuizDegreeToggles').querySelectorAll('button').forEach(button => button.disabled = locked);
     }
 
     function startScaleQuiz() {
-      scaleQuiz = { active: true, round: 0, score: 0, answered: false, current: null, answers: [] };
+      const chosen = chosenQuizDegrees();
+      if (!chosen.length) {
+        $('scaleQuizHelp').textContent = t('selectOneDegree');
+        return;
+      }
+      scaleQuiz = { active: true, round: 0, score: 0, answered: false, current: null, picked: null, answers: [], degrees: chosen, key: selectedScaleKey('scaleQuizKey') };
       $('scaleQuizResult').hidden = true;
       $('startScaleQuiz').disabled = true;
+      $('nextScaleQuiz').textContent = t('next');
+      setScaleQuizSetupLocked(true);
       nextScaleQuizQuestion();
     }
 
     function nextScaleQuizQuestion() {
-      if (scaleQuiz.round >= 10) return finishScaleQuiz();
+      if (!scaleQuiz.active) return;
+      if (scaleQuiz.round >= SCALE_QUIZ_ROUNDS) return finishScaleQuiz();
+      const previous = scaleQuiz.current ? scaleQuiz.current.degreeNumber : null;
+      // Avoid asking the same degree twice in a row when more than one is chosen.
+      const pool = scaleQuiz.degrees.length > 1 ? scaleQuiz.degrees.filter(number => number !== previous) : scaleQuiz.degrees;
       scaleQuiz.round++;
       scaleQuiz.answered = false;
-      const key = randomItem(ScaleDegrees.majorKeys);
-      const degreeNumber = randomItem(ScaleDegrees.degrees).number;
-      scaleQuiz.current = makeScaleQuestion(key, degreeNumber);
-      $('scaleQuizRound').textContent = `${scaleQuiz.round}/10`;
+      scaleQuiz.picked = null;
+      scaleQuiz.current = makeScaleQuestion(scaleQuiz.key, randomItem(pool));
+      $('scaleQuizRound').textContent = `${scaleQuiz.round}/${SCALE_QUIZ_ROUNDS}`;
       $('scaleQuizHelp').textContent = t('identifyDegree');
       $('scaleQuizFeedback').textContent = '';
       $('scaleQuizFeedback').className = 'feedback';
       $('repeatScaleQuiz').disabled = false;
+      $('hintScaleQuiz').disabled = false;
+      $('compareScaleQuiz').disabled = true;
       $('nextScaleQuiz').disabled = true;
       $('nextScaleQuiz').classList.remove('next-attention');
       renderScaleAnswers('scaleQuizAnswers', scaleQuiz, answerScaleQuiz);
-      clearScaleHighlights();
-      playScaleQuestion(scaleQuiz.current);
+      playScaleQuizTarget(scaleQuiz.current);
     }
 
     function answerScaleQuiz(degree) {
       if (!scaleQuiz.active || scaleQuiz.answered) return;
       scaleQuiz.answered = true;
-      const correct = degree.number === scaleQuiz.current.degreeNumber;
+      scaleQuiz.picked = degree.number;
+      const target = scaleQuiz.current.degreeNumber;
+      const correct = degree.number === target;
       if (correct) scaleQuiz.score++;
-      scaleQuiz.answers.push({ correct: scaleQuiz.current.degreeNumber, picked: degree.number });
+      scaleQuiz.answers.push({ correct: target, picked: degree.number });
       $('scaleQuizAnswers').querySelectorAll('button').forEach(button => {
         button.disabled = true;
         const number = Number(button.dataset.degree);
-        if (number === scaleQuiz.current.degreeNumber) button.classList.add('correct');
+        if (number === target) button.classList.add('correct');
         if (!correct && number === degree.number) button.classList.add('wrong');
       });
-      $('scaleQuizFeedback').textContent = correct ? `${t('correctPrefix')} ${ScaleDegrees.degrees[degree.number - 1].roman}.` : `${t('wrongPrefix')} ${ScaleDegrees.degrees[scaleQuiz.current.degreeNumber - 1].roman}.`;
+      const answerText = `${ScaleDegrees.degrees[target - 1].roman} · ${scaleDegreeName(target)} (${scaleQuiz.current.key.notes[target - 1]})`;
+      $('scaleQuizFeedback').textContent = `${correct ? t('correctPrefix') : t('wrongPrefix')} ${answerText}.`;
       $('scaleQuizFeedback').className = `feedback ${correct ? 'good' : 'bad'}`;
+      $('compareScaleQuiz').disabled = correct;
       $('nextScaleQuiz').disabled = false;
       $('nextScaleQuiz').classList.add('next-attention');
-      if (scaleQuiz.round === 10) $('nextScaleQuiz').textContent = t('showResult');
+      if (scaleQuiz.round === SCALE_QUIZ_ROUNDS) $('nextScaleQuiz').textContent = t('showResult');
     }
 
     function finishScaleQuiz() {
       scaleQuiz.active = false;
       stopActivePlayback();
-      $('repeatScaleQuiz').disabled = true;
-      $('nextScaleQuiz').disabled = true;
+      ['repeatScaleQuiz', 'hintScaleQuiz', 'compareScaleQuiz', 'nextScaleQuiz'].forEach(id => $(id).disabled = true);
       $('nextScaleQuiz').classList.remove('next-attention');
+      $('nextScaleQuiz').textContent = t('next');
       $('startScaleQuiz').disabled = false;
       $('startScaleQuiz').textContent = t('tryAgain');
+      setScaleQuizSetupLocked(false);
       const confusions = {};
       scaleQuiz.answers.filter(answer => answer.correct !== answer.picked).forEach(answer => {
         const label = `${ScaleDegrees.degrees[answer.picked - 1].roman} → ${ScaleDegrees.degrees[answer.correct - 1].roman}`;
@@ -1584,14 +1555,13 @@
     }
 
     function initializeScaleDegrees() {
-      ['scaleLearnKey', 'scalePracticeKey'].forEach(populateScaleKeySelect);
+      ['scaleLearnKey', 'scaleQuizKey'].forEach(populateScaleKeySelect);
       populateScaleDegreeSelect();
       renderScalePiano();
-      renderDegreeButtons('practiceDegreeToggles', (degree, button) => {
+      renderDegreeButtons('scaleQuizDegreeToggles', (degree, button) => {
         const active = button.getAttribute('aria-pressed') !== 'true';
         button.setAttribute('aria-pressed', String(active));
       }, true);
-      renderScaleAnswers('scalePracticeAnswers', scalePractice, answerScalePractice);
       renderScaleAnswers('scaleQuizAnswers', scaleQuiz, answerScaleQuiz);
       updateScaleLearn();
     }
@@ -1626,13 +1596,11 @@
       $('playDegree').onclick = () => { const key = selectedScaleKey('scaleLearnKey'); const degree = Number($('scaleLearnDegree').value); highlightScalePair(ScaleDegrees.tonicMidi(key), ScaleDegrees.degreeMidi(key, degree)); playScaleSequence([ScaleDegrees.tonicMidi(key), ScaleDegrees.degreeMidi(key, degree)]); };
       $('playScalePath').onclick = () => { const key = selectedScaleKey('scaleLearnKey'); playScaleSequence(ScaleDegrees.scalePath(key, Number($('scaleLearnDegree').value))); };
       $('playTonalContext').onclick = () => { const key = selectedScaleKey('scaleLearnKey'); playScaleSequence(ScaleDegrees.tonalContext(key)); };
-      $('establishScalePractice').onclick = () => { const key = selectedScaleKey('scalePracticeKey'); playScaleSequence(ScaleDegrees.tonalContext(key), { visual: false, gap: .48 }); };
-      $('startScalePractice').onclick = nextScalePractice;
-      $('repeatScalePractice').onclick = () => scalePractice.current && playScalePracticeTarget(scalePractice.current);
-      $('hintScalePractice').onclick = () => scalePractice.current && playScaleSequence(ScaleDegrees.fullScale(scalePractice.current.key), { visual: false, gap: .22 });
-      $('compareScalePractice').onclick = () => scalePractice.current && playScaleSequence([scalePractice.current.tonic, ScaleDegrees.degreeMidi(scalePractice.current.key, scalePractice.picked), scalePractice.current.tonic, scalePractice.current.target], { visual: false, gap: .58 });
+      $('establishScaleQuiz').onclick = () => playScaleSequence(ScaleDegrees.tonalContext(scaleQuizKey()), { visual: false, gap: .48 });
       $('startScaleQuiz').onclick = startScaleQuiz;
-      $('repeatScaleQuiz').onclick = () => scaleQuiz.current && playScaleQuestion(scaleQuiz.current);
+      $('repeatScaleQuiz').onclick = () => scaleQuiz.current && playScaleQuizTarget(scaleQuiz.current);
+      $('hintScaleQuiz').onclick = () => scaleQuiz.current && playScaleSequence(ScaleDegrees.fullScale(scaleQuiz.current.key), { visual: false, gap: .22 });
+      $('compareScaleQuiz').onclick = () => scaleQuiz.current && scaleQuiz.picked && playScaleSequence([scaleQuiz.current.tonic, ScaleDegrees.degreeMidi(scaleQuiz.current.key, scaleQuiz.picked), scaleQuiz.current.tonic, scaleQuiz.current.target], { visual: false, gap: .58 });
       $('nextScaleQuiz').onclick = nextScaleQuizQuestion;
       ['harmonicMelodyNote', 'harmonicMelodyOctave', 'harmonicChordRootNote', 'harmonicChordQuality', 'harmonicInversion', 'harmonicAnalysisKey'].forEach(id => $(id).onchange = updateHarmonicExplore);
       $('establishHarmonicKey').onclick = () => playScaleSequence(ScaleDegrees.tonalContext(selectedScaleKey('harmonicAnalysisKey')), { visual: false, gap: .48 });
@@ -1665,7 +1633,8 @@
       const requestedModule = new URLSearchParams(window.location.search).get('module');
       const requestedScaleMode = new URLSearchParams(window.location.search).get('scaleMode');
       const requestedHarmonicMode = new URLSearchParams(window.location.search).get('harmonicMode');
-      setScaleMode(['learn', 'practice', 'quiz'].includes(requestedScaleMode) ? requestedScaleMode : 'learn');
+      // scaleMode=practice is kept as an alias: the old practice mode is now the quiz.
+      setScaleMode(['practice', 'quiz'].includes(requestedScaleMode) ? 'quiz' : 'learn');
       setHarmonicMode(requestedHarmonicMode === 'quiz' ? 'quiz' : 'explore');
       setModule(['scale-degrees', 'harmonic-context'].includes(requestedModule) ? requestedModule : 'intervals');
     }
