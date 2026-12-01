@@ -66,7 +66,7 @@ function chordlink_app_header_styles(): void {
     echo '<link rel="stylesheet" href="/tools/shared/site.css?v=20261130-1">';
     echo '<script>window.RS_LANG='.json_encode(rs_updated_lang()).';window.CL_IS_LOGGED_IN='.($user?'true':'false').';window.CL_IS_PRO='.($isPro?'true':'false').';window.CL_LOGGED_IN='.($user?'true':'false').';window.CL_UPGRADE_URL="/members/upgrade.php";</script>';
     echo '<script src="/tools/shared/language.js?v=20261022-1" defer></script>';
-    echo '<script src="/tools/shared/vip-lock.js?v=20261130-1"></script>';
+    echo '<script src="/tools/shared/vip-lock.js?v=20261201-1"></script>';
 }
 function chordlink_app_header(string $title): void {
     global $user, $isPro;

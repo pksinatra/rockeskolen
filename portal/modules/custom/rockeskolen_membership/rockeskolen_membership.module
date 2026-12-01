@@ -117,7 +117,7 @@ function rockeskolen_membership_preprocess_node(array &$variables): void {
       . '<li>Én konto på rockeskolen.com og i musikkportalen</li></ul></div>'
       . '<div class="rs-access-wall-actions" style="display:grid;gap:8px;justify-items:start;flex:0 1 auto">'
       . '<a class="button button--primary" href="' . $h($vipUrl) . '">Bli VIP</a>'
-      . '<small style="color:#a3a3b2">39,90 kr/mnd eller 299 kr/år · Avslutt når du vil</small>'
+      . '<small style="color:#a3a3b2">39,90 kr/mnd eller 399 kr/år · Avslutt når du vil</small>'
       . ($account->isAnonymous() ? '<small style="color:#a3a3b2">Har du VIP? <a href="' . $h($loginUrl) . '">Logg inn</a></small>' : '')
       . '</div></div>';
   }

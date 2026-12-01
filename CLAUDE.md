@@ -376,6 +376,10 @@ Det gjelder både musikalsk samspill og måten Rockeskolen utvikler innhold, ver
 - **Intervallverktøyet** ligger på `/tools/intervals/` (lokalt `tools/intervals/`, FTP `/www/tools/intervals/`). Det er hentet fra chordlink.net/tools/intervals/ og tilpasset Rockeskolen: Rockeskolens toppfelt og delingsdata via `tools/shared/bootstrap.php`, norsk som standard og engelsk bare med `?lang=en`, og lydfilene i `/audio/`. Endringer gjøres i Rockeskolens kopi, aldri i ChordLink.
 - **Verktøyoversikten** styres av `includes/content.php` (`rs_tools()`). Den samme listen vises på rockeskolen.com/tools/ og på musikkportalens Verktøy-side. Produksjonsversjonen av filen er autoritativ; hent den før endringer.
 
+## Faste regler fra brukeren (1. desember 2026)
+
+- **Ny VIP-pris:** **39,90 kr/mnd eller 399 kr/år** (introduksjonspris). Vanlig pris er 49,90 kr/mnd og 499 kr/år, og det skal vises tydelig. Dette erstatter 299 kr/år i reglene over. «Ikke pris oss for lavt.»
+
 ## Arbeidsdeling og pågående mål (9. november 2026)
 
 - **Claude tar det tekniske. Codex og ChatGPT står for planleggingen.** Planer kan komme inn som innlimt tekst. Gjennomfør dem teknisk, men følg reglene i dette dokumentet.

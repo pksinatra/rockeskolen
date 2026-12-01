@@ -103,7 +103,7 @@ $h = static fn($v) => htmlspecialchars((string)$v, ENT_QUOTES, 'UTF-8');
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>Bli VIP | Rockeskolen</title>
-  <meta name="description" content="VIP gir alle akkorder, skalaer og nivåer i Rockeskolens verktøy og alle VIP-artiklene i musikkportalen. 39,90 kr/mnd eller 299 kr/år.">
+  <meta name="description" content="VIP gir alle akkorder, skalaer og nivåer i Rockeskolens verktøy og alle VIP-artiklene i musikkportalen. 39,90 kr/mnd eller 399 kr/år.">
   <link rel="canonical" href="https://rockeskolen.com/members/upgrade.php">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -130,7 +130,8 @@ $h = static fn($v) => htmlspecialchars((string)$v, ENT_QUOTES, 'UTF-8');
     .v-plan small { display: block; color: var(--f-muted); font-size: 13px; }
     .v-price { font-weight: 900; font-size: 20px; text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
     .v-price small { display: block; font-size: 12px; font-weight: 600; color: var(--f-muted); }
-    .v-price s { display: block; font-size: 12px; font-weight: 600; color: var(--f-muted); }
+    .v-was { display: block; font-size: 12px; font-weight: 700; color: #d9d9e3; }
+    .v-was s { color: #ff8a8f; text-decoration-thickness: 2px; }
     .v-save { display: inline-block; margin-left: 6px; padding: 1px 7px; border-radius: 999px; background: var(--f-red); color: #fff; font-size: 11px; font-weight: 800; vertical-align: 1px; }
     .v-field { display: grid; gap: 6px; }
     .v-field label { font-size: 13px; font-weight: 600; color: var(--f-muted); }
@@ -163,7 +164,7 @@ $h = static fn($v) => htmlspecialchars((string)$v, ENT_QUOTES, 'UTF-8');
   <div class="f-wrap">
     <section class="v-hero" aria-labelledby="v-title">
       <div>
-        <span class="v-badge">Introduksjonspris: 39,90 kr/mnd · normalpris 49,90</span>
+        <span class="v-badge">Introduksjonspris · Vanlig pris er 49,90 kr/mnd og 499 kr/år</span>
         <h1 id="v-title">Hele Rockeskolen, uten sperrer.</h1>
         <p class="v-lead">Alle akkorder, skalaer og nivåer i verktøyene, og alle VIP-artiklene i musikkportalen. Én konto på rockeskolen.com og portal.rockeskolen.com.</p>
         <ul class="v-gets">
@@ -187,12 +188,12 @@ $h = static fn($v) => htmlspecialchars((string)$v, ENT_QUOTES, 'UTF-8');
         <label class="v-plan">
           <input type="radio" name="type" value="vip_monthly" <?= $selectedType === 'vip_monthly' ? 'checked' : '' ?>>
           <span><b>Månedlig</b><small>Introduksjonspris. Fornyes hver måned.</small></span>
-          <span class="v-price">39,90 kr<s>49,90 kr</s><small>per måned</small></span>
+          <span class="v-price"><span class="v-was">Vanlig pris <s>49,90 kr</s></span>39,90 kr<small>per måned</small></span>
         </label>
         <label class="v-plan">
           <input type="radio" name="type" value="vip_yearly" <?= $selectedType === 'vip_yearly' ? 'checked' : '' ?>>
-          <span><b>Årlig <span class="v-save">Spar 38 %</span></b><small>Tilsvarer 24,92 kr/mnd. Fornyes hvert år.</small></span>
-          <span class="v-price">299 kr<small>per år</small></span>
+          <span><b>Årlig <span class="v-save">Spar 17 %</span></b><small>Tilsvarer 33,25 kr/mnd. Fornyes hvert år.</small></span>
+          <span class="v-price"><span class="v-was">Vanlig pris <s>499 kr</s></span>399 kr<small>per år</small></span>
         </label>
 
         <div class="v-field">

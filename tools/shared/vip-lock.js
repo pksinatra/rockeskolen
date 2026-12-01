@@ -36,8 +36,8 @@
         'Alle 38 skalaer på piano og gitar',
         'Alle nivåer i Monsterprøven og alle VIP-artiklene i musikkportalen'
       ],
-      cta: 'Bli VIP fra 24,92 kr/mnd',
-      price: '39,90 kr/mnd eller 299 kr/år · Avslutt når du vil',
+      cta: 'Bli VIP fra 33,25 kr/mnd',
+      price: '39,90 kr/mnd eller 399 kr/år · Avslutt når du vil',
       login: 'Har du VIP?',
       loginLink: 'Logg inn'
     },
@@ -53,8 +53,8 @@
         'All 38 scales on piano and guitar',
         'Every level in Monsterprøven and all VIP articles in the music portal'
       ],
-      cta: 'Get VIP from NOK 24.92/month',
-      price: 'NOK 39.90/month or NOK 299/year · Cancel any time',
+      cta: 'Get VIP from NOK 33.25/month',
+      price: 'NOK 39.90/month or NOK 399/year · Cancel any time',
       login: 'Already VIP?',
       loginLink: 'Log in'
     }
