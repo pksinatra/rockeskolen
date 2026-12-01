@@ -378,7 +378,7 @@ Det gjelder både musikalsk samspill og måten Rockeskolen utvikler innhold, ver
 
 ## Faste regler fra brukeren (1. desember 2026)
 
-- **Ny VIP-pris:** **39,90 kr/mnd eller 399 kr/år** (introduksjonspris). Vanlig pris er 49,90 kr/mnd og 499 kr/år, og det skal vises tydelig. Dette erstatter 299 kr/år i reglene over. «Ikke pris oss for lavt.»
+- **Ny VIP-pris:** **39,90 kr/mnd eller 399 kr/år**, vist som tilbud: «Før 49,90, nå 39,90» og «Før 499, nå 399». Stripe: årspris 399 er `price_1Uho5DQ77UW38jdQwKthQQJq`; ordinær månedspris 49,90 er `price_1Uho5CQ77UW38jdQzGzjUBgb` (ikke i bruk mens tilbudet varer). Tilbudsprisen 39,90/mnd bruker den eksisterende månedsprisen. Dette erstatter 299 kr/år i reglene over. «Ikke pris oss for lavt.»
 
 ## Arbeidsdeling og pågående mål (9. november 2026)
 

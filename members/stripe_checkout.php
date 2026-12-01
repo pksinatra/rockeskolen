@@ -12,7 +12,7 @@ require_once __DIR__ . '/../vendor/stripe/init.php';
 
 $PRICE = [
   'vip_monthly' => 'price_1UDt9UQ77UW38jdQaDYKvQG6',
-  'vip_yearly'  => 'price_1T3hG4Q77UW38jdQ8oHncOeq',
+  'vip_yearly'  => 'price_1Uho5DQ77UW38jdQwKthQQJq',
 ];
 
 $type = $_POST['type'] ?? $_GET['type'] ?? ($_SESSION['pending_checkout']['type'] ?? '');

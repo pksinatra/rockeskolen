@@ -164,7 +164,7 @@ $h = static fn($v) => htmlspecialchars((string)$v, ENT_QUOTES, 'UTF-8');
   <div class="f-wrap">
     <section class="v-hero" aria-labelledby="v-title">
       <div>
-        <span class="v-badge">Introduksjonspris · Vanlig pris er 49,90 kr/mnd og 499 kr/år</span>
+        <span class="v-badge">Tilbud · Før 49,90 kr/mnd og 499 kr/år</span>
         <h1 id="v-title">Hele Rockeskolen, uten sperrer.</h1>
         <p class="v-lead">Alle akkorder, skalaer og nivåer i verktøyene, og alle VIP-artiklene i musikkportalen. Én konto på rockeskolen.com og portal.rockeskolen.com.</p>
         <ul class="v-gets">
@@ -172,7 +172,7 @@ $h = static fn($v) => htmlspecialchars((string)$v, ENT_QUOTES, 'UTF-8');
           <li><span><b>Alle 38 skalaer på piano og gitar</b><small>Uten VIP har pianoskalaer 8 og gitarskalaer 5. VIP gir blant annet flere moduser og harmonisk og melodisk moll.</small></span></li>
           <li><span><b>Alle 26 nivåer i Monsterprøven</b><small>Uten VIP er første nivå i hver av de sju delprøvene åpent.</small></span></li>
           <li><span><b>Alle VIP-artiklene i musikkportalen</b><small>Blant annet hele serien «Gi ut din egen musikk».</small></span></li>
-          <li><span><b>Nye verktøy og funksjoner når de kommer</b><small>Introduksjonsprisen beholder du så lenge abonnementet er aktivt.</small></span></li>
+          <li><span><b>Nye verktøy og funksjoner når de kommer</b><small>Tilbudsprisen beholder du så lenge abonnementet er aktivt.</small></span></li>
         </ul>
       </div>
 
@@ -187,13 +187,13 @@ $h = static fn($v) => htmlspecialchars((string)$v, ENT_QUOTES, 'UTF-8');
 
         <label class="v-plan">
           <input type="radio" name="type" value="vip_monthly" <?= $selectedType === 'vip_monthly' ? 'checked' : '' ?>>
-          <span><b>Månedlig</b><small>Introduksjonspris. Fornyes hver måned.</small></span>
-          <span class="v-price"><span class="v-was">Vanlig pris <s>49,90 kr</s></span>39,90 kr<small>per måned</small></span>
+          <span><b>Månedlig</b><small>Tilbudspris. Fornyes hver måned.</small></span>
+          <span class="v-price"><span class="v-was">Før <s>49,90 kr</s></span>39,90 kr<small>per måned</small></span>
         </label>
         <label class="v-plan">
           <input type="radio" name="type" value="vip_yearly" <?= $selectedType === 'vip_yearly' ? 'checked' : '' ?>>
           <span><b>Årlig <span class="v-save">Spar 17 %</span></b><small>Tilsvarer 33,25 kr/mnd. Fornyes hvert år.</small></span>
-          <span class="v-price"><span class="v-was">Vanlig pris <s>499 kr</s></span>399 kr<small>per år</small></span>
+          <span class="v-price"><span class="v-was">Før <s>499 kr</s></span>399 kr<small>per år</small></span>
         </label>
 
         <div class="v-field">
