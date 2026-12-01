@@ -7,6 +7,7 @@ Dette dokumentet beskriver de viktigste reglene, plasseringene og arbeidsmåtene
 ## 1. Prosjekt og domener
 
 - Lokal repo-rot: `/Users/pk/Developer/Codex/rockeskolen`
+- **Endrede filer legges alltid i den lokale arbeidskopien på Macen, i samme sti som i repoet.** Eksempel: Rockeskolens intervallverktøy er `/Users/pk/Developer/Codex/rockeskolen/tools/intervals/`, og ChordLinks versjon er `/Users/pk/Developer/Codex/chordlink/tools/intervals/`. Aldri `/tmp`, en scratchpad eller en egen `www/`-mappe. Serverstrukturen trenger ikke brukeren forholde seg til.
 - GitHub: `https://github.com/pksinatra/rockeskolen.git`
 - Produksjon, hovedside og verktøy: `https://rockeskolen.com/`
 - Produksjon, musikkportal/Drupal: `https://portal.rockeskolen.com/`
