@@ -734,7 +734,7 @@ const T = {
   meterToast:m=>`Taktart ${m}`,
   working:'Jobber …', wentWrong:m=>'Noe gikk galt: ' + m,
   openedAsNew:f=>'Åpnet ' + f + ' som nytt prosjekt', notAProject:'Filen kunne ikke leses som et prosjekt fra Musikkstudio.',
-  resetBtn:'Full reset',
+  resetBtn:'Gjenopprett standard',
   resetNote:'Starter studioet slik det er første gang, med eksempellåta og standard lyder, miks og innstillinger. Prosjektene dine blir liggende.',
   resetDone:'Studioet er tilbake i startposisjon. Forrige prosjekt ligger under Prosjekter.',
   wipeBtn:'Slett alt', wipeConfirm:'Bekreft: slett alt',
@@ -2493,7 +2493,7 @@ async function renderProjects(){
         h('button', {type:'button', class:'btn ghost', onclick:vipGate('projects', async ()=>{ const s = normalize(JSON.parse(r.state)); const old = s.id; s.id = newId(); s.title = (s.title || T.untitled) + T.copySuffix;
           await copyAudio(old, s.id); await dbPut('projects', {id:s.id, title:s.title, updated:Date.now(), parts:r.parts, bars:r.bars, state:JSON.stringify(s)}); renderProjects(); toast(T.copied); })}, T.duplicate),
         del))); } }
-/* Full reset: the studio as on the first visit — the example song with default sounds, mix and settings —
+/* Restore default: the studio as on the first visit — the example song with default sounds, mix and settings —
    opened as a new project. Saved projects, takes and own sounds are kept. */
 async function startOver(){
   const replace = !vipOk(), old = state.id;
@@ -2562,7 +2562,7 @@ function initShell(){
   $('#pNew').addEventListener('click', vipGate('projects', ()=>{ const s = blankState(); s.key = {...state.key}; s.bpm = state.bpm; s.meter = state.meter; newProject(s); toast(T.newProjToast); }));
   $('#pDemo').addEventListener('click', vipGate('projects', ()=>{ newProject(exampleState()); toast(T.demoOpened); }));
   vipBadge($('#pNew')); vipBadge($('#pDemo'));
-  // Without VIP there is only one project, so Full reset replaces it and asks first
+  // Without VIP there is only one project, so Restore default replaces it and asks first
   if (vipOk()) $('#btnReset').addEventListener('click', startOver);
   else { $('#btnReset').title = T.resetNoteOne; twoStep($('#btnReset'), T.resetBtn, T.resetConfirmOne, startOver); }
   $('#vClose').addEventListener('click', closeModals);
