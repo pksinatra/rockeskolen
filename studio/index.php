@@ -405,9 +405,6 @@ select{height:34px;border-radius:8px;border:1px solid var(--line);background:var
 .pi-a .btn{height:32px;padding:0 11px;font-size:13px}
 .pi-open{font:600 12px var(--f-body);color:var(--accent);padding:0 6px}
 .xwhat{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end}
-.reset{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;border-top:1px solid var(--line);padding-top:12px;color:var(--muted);font-size:12.5px}
-.reset .btn{flex:none}
-.reset + .reset{border-top:0;padding-top:0}
 @media (max-width:640px){
   .ccard.split{grid-column:auto}
   .ablk{width:calc(50% - 4px)}
@@ -464,6 +461,8 @@ select{height:34px;border-radius:8px;border:1px solid var(--line);background:var
       <label class="swing"><span class="ctl-l"><span data-t="swing"></span> <output id="swingOut">0</output></span><input id="swing" type="range" min="0" max="100" step="1"></label>
       <button id="btnUndo" class="tbtn" data-ta="undo" data-tt="undoTitle" disabled><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M7 4L3 8l4 4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><path d="M3.5 8H11a4 4 0 0 1 0 8H8" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></button>
       <button id="btnRedo" class="tbtn" data-ta="redo" data-tt="redoTitle" disabled><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M11 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><path d="M14.5 8H7a4 4 0 0 0 0 8h3" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></button>
+      <button id="btnReset" class="btn" data-t="resetBtn" data-tt="resetNote"></button>
+      <button id="btnWipe" class="btn warn" data-t="wipeBtn" data-tt="wipeNote"></button>
       <button id="btnProjects" class="btn" data-t="projects"></button>
       <button id="btnExport" class="btn primary" data-t="export"></button>
     </div>
@@ -499,8 +498,6 @@ select{height:34px;border-radius:8px;border:1px solid var(--line);background:var
     <div class="row"><button class="btn primary" id="pNew" data-t="pNew"></button><button class="btn" id="pDemo" data-t="pDemo"></button></div>
     <div class="plist" id="plist"></div>
     <p class="notice" data-t="pNote"></p>
-    <div class="reset"><button type="button" class="btn" id="pReset" data-t="resetBtn"></button><span data-t="resetNote"></span></div>
-    <div class="reset"><button type="button" class="btn warn" id="pWipe" data-t="wipeBtn"></button><span data-t="wipeNote"></span></div>
   </div>
 </div>
 <div class="toast" id="toast" hidden role="status" aria-live="polite"></div>
@@ -1091,14 +1088,12 @@ function exampleState(){
   // Intro: i7 – VImaj7 – III – VII, pads, sparse drums, whole-note bass
   setBars(intro, progChords(key, PROGS.moll[0])); intro.style = 'pad'; intro.fill = 'snare';
   applyDrumPreset(intro, 'sparse'); applyBassPattern(intro, 'whole'); intro.pads[0][0] = 1; intro.pads[0][16] = 1; intro.pads[0][32] = 1; intro.pads[0][48] = 1; intro.pads[1][48] = 1;
-  // Vers: same chords, pop groove with fill, pluck melody on chord tones
+  // Vers: same chords, pop groove with fill. The synth is left empty for the user to fill.
   setBars(vers, progChords(key, PROGS.moll[0])); vers.style = 'komp';
   applyDrumPreset(vers, 'pop'); applyBassPattern(vers, 'pop');
   const g = vers.drums, f = 48;
   for (let i = 12; i < 16; i++){ g.chh[f+i] = 0; g.ohh[f+i] = 0; g.clap[f+i] = 0; }
   g.snare[f+13] = 1; g.snare[f+15] = 2; g.tom[f+14] = 1; g.tom[f+11] = 1;
-  const mel = [[76,72,69,67,69],[76,72,69,65,69],[79,76,72,71,72],[74,71,67,71,74]], rh = [[0,3],[3,3],[6,4],[10,2],[12,4]];
-  mel.forEach((ns,b)=>ns.forEach((m,i)=>vers.notes.push({step:b*16 + rh[i][0], pitch:m, len:rh[i][1], vel:.8})));
   // Refreng: VI – III – VII – i, pumping eighths, house groove
   setBars(ref, progChords(key, [[6,'maj'],[3,'maj'],[7,'maj'],[1,'m']])); ref.style = 'pump'; ref.fill = 'build';
   applyDrumPreset(ref, 'house'); applyBassPattern(ref, 'eighth'); ref.pads[2][0] = 1;
@@ -2522,8 +2517,8 @@ function initShell(){
   $('#pClose').addEventListener('click', closeModals);
   $('#pNew').addEventListener('click', ()=>{ const s = blankState(); s.key = {...state.key}; s.bpm = state.bpm; s.meter = state.meter; newProject(s); toast(T.newProjToast); });
   $('#pDemo').addEventListener('click', ()=>{ newProject(exampleState()); toast(T.demoOpened); });
-  $('#pReset').addEventListener('click', startOver);
-  twoStep($('#pWipe'), T.wipeBtn, T.wipeConfirm, wipeAll);
+  $('#btnReset').addEventListener('click', startOver);
+  twoStep($('#btnWipe'), T.wipeBtn, T.wipeConfirm, wipeAll);
   // Audio files (sampler pads + recording track)
   $('#audioFile').addEventListener('change', async e=>{ const f = e.target.files[0], target = e.target.dataset.target; e.target.value = ''; if (!f) return;
     ensureCtx();
