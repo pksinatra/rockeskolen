@@ -1,11 +1,11 @@
 <?php
 declare(strict_types=1);
-// Rockeskolens Musikkstudio: felles toppmeny og VIP-status fra verktøyoppsettet. Studioet er bare på norsk.
+// Rockeskolens Musikkstudio: bare logoen (lenke til forsiden) fra felles topp, og VIP-status fra verktøyoppsettet. Studioet er bare på norsk.
 require_once dirname(__DIR__) . '/tools/shared/bootstrap.php';
 header('Content-Type: text/html; charset=UTF-8');
 header('Content-Language: nb');
 ob_start(); chordlink_app_header('Musikkstudio');
-$rsHeader = preg_replace('#<span class="rs-language".*?</span>#s', '', (string) ob_get_clean());
+$rsHeader = preg_replace('#<nav\b.*?</nav>#s', '', (string) ob_get_clean());
 ?><!doctype html>
 <html lang="nb">
 <head>
