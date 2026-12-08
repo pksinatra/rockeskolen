@@ -1,11 +1,9 @@
 <?php
 declare(strict_types=1);
-// Rockeskolens Musikkstudio: felles toppmeny og VIP-status fra verktøyoppsettet. Studioet er bare på norsk.
+// Rockeskolens Musikkstudio: VIP-status fra verktøyoppsettet, uten felles toppmeny (studioets egen logo lenker til forsiden). Studioet er bare på norsk.
 require_once dirname(__DIR__) . '/tools/shared/bootstrap.php';
 header('Content-Type: text/html; charset=UTF-8');
 header('Content-Language: nb');
-ob_start(); chordlink_app_header('Musikkstudio');
-$rsHeader = preg_replace('#<span class="rs-language".*?</span>#s', '', (string) ob_get_clean());
 ?><!doctype html>
 <html lang="nb">
 <head>
@@ -453,10 +451,12 @@ select{height:34px;border-radius:8px;border:1px solid var(--line);background:var
 .mk .w{fill:#E9EAEE}
 .btn.primary,.play{box-shadow:0 0 0 1px rgba(239,32,41,.35),0 6px 18px rgba(239,32,41,.22)}
 .play[aria-pressed="true"]{background:var(--fg);color:var(--bg)}
+a.brand{color:inherit;text-decoration:none}
+a.brand:hover b{color:var(--accent)}
 </style>
 </head>
 <body>
-<?php echo $rsHeader; ?>
+
 <div class="app">
   <header class="top">
     <div class="brand">
@@ -747,6 +747,11 @@ const T = {
   newProjToast:'Nytt prosjekt', demoOpened:'Eksempelet er åpnet som nytt prosjekt',
   loaded:f=>'Lastet inn ' + f, noAudio:'Fant ikke lyd i filen. Prøv WAV, MP3, M4A eller OGG.',
 };
+
+// Rockeskolen: ingen toppmeny over studioet, så studiologoen lenker til forsiden.
+(()=>{ const b = document.querySelector('.app .brand'); if (!b) return;
+  const a = document.createElement('a'); a.href = '/'; a.className = 'brand'; a.title = 'Til forsiden av Rockeskolen';
+  while (b.firstChild) a.appendChild(b.firstChild); b.replaceWith(a); })();
 
 /* ============================================================
    SHARED ENGINE — keep identical in ChordLink Studio and Rockeskolens Musikkstudio.
