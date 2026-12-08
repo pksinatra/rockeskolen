@@ -1,33 +1,44 @@
-<!doctype html>
+<?php
+declare(strict_types=1);
+// Rockeskolens Musikkstudio: felles toppmeny og VIP-status fra verktøyoppsettet. Studioet er bare på norsk.
+require_once dirname(__DIR__) . '/tools/shared/bootstrap.php';
+header('Content-Type: text/html; charset=UTF-8');
+header('Content-Language: nb');
+ob_start(); chordlink_app_header('Musikkstudio');
+$rsHeader = preg_replace('#<span class="rs-language".*?</span>#s', '', (string) ob_get_clean());
+?><!doctype html>
 <html lang="nb">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#07080C">
 <title>Rockeskolens Musikkstudio – lag låter i nettleseren</title>
-<meta name="description" content="Bygg hele låter av akkorder rett i nettleseren. Rockeskolens Musikkstudio har deler og arrangement, akkordmaskin med forslag, trommemaskin, bass, synth, sampler, opptak og MIDI-eksport.">
+<meta name="description" content="Bygg hele låter av akkorder rett i nettleseren. Rockeskolens Musikkstudio har deler og arrangement, akkordmaskin med forslag, trommemaskin, bass, synth, sampler, opptak og MIDI-eksport. Eksport, opptak og flere prosjekter krever VIP.">
 <link rel="canonical" href="https://rockeskolen.com/studio/">
 <link rel="icon" type="image/png" href="/images/rockeskolen-r-icon.png">
 <meta property="og:locale" content="nb_NO">
 <meta property="og:site_name" content="Rockeskolen">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Rockeskolens Musikkstudio – lag låter i nettleseren">
-<meta property="og:description" content="Deler, arrangement, akkordmaskin med forslag, trommer, bass, synth, sampler og opptak i ett låtstudio. Gratis, uten installasjon, med MIDI-eksport.">
+<meta property="og:description" content="Deler, arrangement, akkordmaskin med forslag, trommer, bass, synth, sampler og opptak i ett låtstudio. Gratis å bruke, uten installasjon. Eksport og opptak med VIP.">
 <meta property="og:url" content="https://rockeskolen.com/studio/">
-<meta property="og:image" content="https://rockeskolen.com/images/share/rockeskolen-2026.jpg">
-<meta property="og:image:secure_url" content="https://rockeskolen.com/images/share/rockeskolen-2026.jpg">
+<meta property="og:image" content="https://rockeskolen.com/images/share/musikkstudio.jpg">
+<meta property="og:image:secure_url" content="https://rockeskolen.com/images/share/musikkstudio.jpg">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Rockeskolens Musikkportal – musikkunnskap, verktøy og skaperglede">
+<meta property="og:image:alt" content="Rockeskolens Musikkstudio med arrangement, akkordmaskin og spor for trommer, bass og synth">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Rockeskolens Musikkstudio – lag låter i nettleseren">
-<meta name="twitter:description" content="Deler, arrangement, akkordmaskin med forslag, trommer, bass, synth, sampler og opptak i ett låtstudio. Gratis, uten installasjon, med MIDI-eksport.">
-<meta name="twitter:image" content="https://rockeskolen.com/images/share/rockeskolen-2026.jpg">
-<meta name="twitter:image:alt" content="Rockeskolens Musikkportal – musikkunnskap, verktøy og skaperglede">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Rockeskolens Musikkstudio","url":"https://rockeskolen.com/studio/","image":"https://rockeskolen.com/images/share/rockeskolen-2026.jpg","description":"Gratis låtstudio i nettleseren for akkordbasert komponering, med deler og arrangement, akkordmaskin med forslag, trommemaskin, bass, synth, sampler, opptak og MIDI-eksport.","applicationCategory":"MultimediaApplication","operatingSystem":"Alle (nettleser)","inLanguage":"nb","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"NOK"},"publisher":{"@type":"Organization","name":"Rockeskolen","url":"https://rockeskolen.com/"}}</script>
+<meta name="twitter:description" content="Deler, arrangement, akkordmaskin med forslag, trommer, bass, synth, sampler og opptak i ett låtstudio. Gratis å bruke, uten installasjon. Eksport og opptak med VIP.">
+<meta name="twitter:image" content="https://rockeskolen.com/images/share/musikkstudio.jpg">
+<meta name="twitter:image:alt" content="Rockeskolens Musikkstudio med arrangement, akkordmaskin og spor for trommer, bass og synth">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Rockeskolens Musikkstudio","url":"https://rockeskolen.com/studio/","image":"https://rockeskolen.com/images/share/musikkstudio.jpg","description":"Låtstudio i nettleseren for akkordbasert komponering, med deler og arrangement, akkordmaskin med forslag, trommemaskin, bass, synth, sampler, opptak og MIDI-eksport.","applicationCategory":"MultimediaApplication","operatingSystem":"Alle (nettleser)","inLanguage":"nb","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"NOK"},"publisher":{"@type":"Organization","name":"Rockeskolen","url":"https://rockeskolen.com/"}}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap">
+<link rel="stylesheet" href="/tools/shared/site.css?v=20261130-1">
+<script src="/tools/shared/vip-lock.js?v=20261201-1"></script>
+<script>window.CL_IS_LOGGED_IN=<?php echo $isLoggedIn ? 'true' : 'false'; ?>;window.CL_IS_PRO=<?php echo $isPro ? 'true' : 'false'; ?>;window.CL_UPGRADE_URL="/members/upgrade.php";</script>
 <style>
 html{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}
 /* Layout: sticky transport bar, track tabs, one editor panel at a time. Hardware-panel feel: slate neutrals, one colour per track. */
@@ -282,6 +293,7 @@ select{height:34px;border-radius:8px;border:1px solid var(--line);background:var
 .mcard{background:var(--panel);border:1px solid var(--line);border-radius:16px;width:100%;max-width:540px;max-height:88vh;overflow:auto;padding:20px;display:flex;flex-direction:column;gap:14px}
 .mcard h2{margin:0;font:700 20px var(--f-display)}
 .xlist{display:grid;gap:8px}
+.vip-lock{font:700 10.5px var(--f-mono);letter-spacing:.04em;color:var(--bg);background:var(--accent);border-radius:5px;padding:2px 6px;margin-left:8px;vertical-align:2px}
 .xbtn{display:grid;grid-template-columns:auto 1fr;gap:2px 12px;text-align:left;border:1px solid var(--line);border-radius:11px;padding:11px 13px;background:var(--panel-2)}
 .xbtn:hover{border-color:var(--accent)}
 .xbtn b{font:600 14.5px var(--f-display)}
@@ -444,7 +456,7 @@ select{height:34px;border-radius:8px;border:1px solid var(--line);background:var
 </style>
 </head>
 <body>
-
+<?php echo $rsHeader; ?>
 <div class="app">
   <header class="top">
     <div class="brand">
@@ -500,6 +512,14 @@ select{height:34px;border-radius:8px;border:1px solid var(--line);background:var
     <p class="notice" data-t="pNote"></p>
   </div>
 </div>
+<div class="modal" id="vmodal" hidden role="dialog" aria-modal="true" aria-labelledby="vTitle">
+  <div class="mcard">
+    <div class="row" style="justify-content:space-between"><h2 id="vTitle" data-t="vipTitle"></h2><button class="btn ghost" id="vClose" data-t="close"></button></div>
+    <p id="vText"></p>
+    <div id="vBox"></div>
+    <div class="row" id="vLinks"><a class="btn primary" id="vUpgrade" data-t="vipUpgrade"></a><a class="btn" id="vLogin" data-t="vipLogin"></a></div>
+  </div>
+</div>
 <div class="toast" id="toast" hidden role="status" aria-live="polite"></div>
 <input type="file" id="audioFile" accept="audio/*" hidden>
 
@@ -522,6 +542,11 @@ const BRAND = {
   filePrefix:'musikkstudio',
   sheetFooter:'Laget i Rockeskolens Musikkstudio – rockeskolen.com/studio',
   asciiChords:true,   // Rockeskolen: akkordnavn og tonearter som Bb, F#m og Eb-dur; enkelttoner beholder ♭/♯
+  // VIP: satt av PHP (tools/shared/bootstrap.php). Uten den (lokal test uten PHP-oppsett) er alt åpent.
+  vip: typeof window.CL_IS_PRO === 'boolean' ? {isPro:window.CL_IS_PRO, loggedIn:!!window.CL_IS_LOGGED_IN,
+    upgradeUrl:'/members/upgrade.php?return=' + encodeURIComponent('/studio/'), loginUrl:'/members/login.php?redirect=' + encodeURIComponent('/studio/'),
+    // Felles VIP-boks for Rockeskolens verktøy (tools/shared/vip-lock.js) med pris og fordeler, når den finnes
+    html:()=>window.RSVipLock ? window.RSVipLock.html({kind:'feature'}) : ''} : null,
 };
 const T = {
   /* Static page */
@@ -715,6 +740,10 @@ const T = {
   wipeBtn:'Slett alt', wipeConfirm:'Bekreft: slett alt',
   wipeNote:'Sletter alle prosjekter, opptak og egne lyder i denne nettleseren.',
   wipeDone:'Alt er slettet. Studioet er tilbake i startposisjon.',
+  vipTitle:'Krever VIP', vipUpgrade:'Bli VIP', vipLogin:'Logg inn', vipBadge:'VIP',
+  vipText:{export:'Eksport til MIDI, lydfil, akkordark og ChordPro krever VIP.', projects:'Å lagre mer enn ett prosjekt krever VIP.', rec:'Opptak med mikrofon krever VIP.', default:'Dette krever VIP.'},
+  resetNoteOne:'Erstatter prosjektet ditt med eksempellåta og standardinnstillinger.',
+  resetConfirmOne:'Bekreft: erstatt prosjektet', resetReplaced:'Studioet er tilbake i startposisjon.',
   newProjToast:'Nytt prosjekt', demoOpened:'Eksempelet er åpnet som nytt prosjekt',
   loaded:f=>'Lastet inn ' + f, noAudio:'Fant ikke lyd i filen. Prøv WAV, MP3, M4A eller OGG.',
 };
@@ -1084,7 +1113,7 @@ const setBars = (p, chs) => { for (let b = 0; b < MAXBARS; b++) p.chords[b] = [c
 /* Demo song in A minor: Intro – Vers ×2 – Refreng – Vers ×2 – Refreng ×2 – Bro – Refreng ×2 */
 function exampleState(){
   const s = blankState(), key = s.key;
-  const intro = blankPart(PART_NAMES[0], 4, []), vers = blankPart(PART_NAMES[1], 4, []), ref = blankPart(PART_NAMES[3], 4, []), bro = blankPart(PART_NAMES[4], 4, []);
+  const intro = blankPart(PART_NAMES[0], 4, []), vers = blankPart(PART_NAMES[1], 4, []), ref = blankPart(PART_NAMES[3], 4, []);
   // Intro: i7 – VImaj7 – III – VII, pads, sparse drums, whole-note bass
   setBars(intro, progChords(key, PROGS.moll[0])); intro.style = 'pad'; intro.fill = 'snare';
   applyDrumPreset(intro, 'sparse'); applyBassPattern(intro, 'whole'); intro.pads[0][0] = 1; intro.pads[0][16] = 1; intro.pads[0][32] = 1; intro.pads[0][48] = 1; intro.pads[1][48] = 1;
@@ -1097,12 +1126,9 @@ function exampleState(){
   // Refreng: VI – III – VII – i, pumping eighths, house groove
   setBars(ref, progChords(key, [[6,'maj'],[3,'maj'],[7,'maj'],[1,'m']])); ref.style = 'pump'; ref.fill = 'build';
   applyDrumPreset(ref, 'house'); applyBassPattern(ref, 'eighth'); ref.pads[2][0] = 1;
-  // Bro: iv7 – VII – IIImaj7 – V7 (harmonic-minor dominant leads back home)
-  setBars(bro, [{root:'D', q:'m7'}, {root:'G', q:'maj'}, {root:'C', q:'maj7'}, {root:'E', q:'7'}]); bro.style = 'ballade'; bro.fill = 'tom';
-  applyDrumPreset(bro, 'half'); applyBassPattern(bro, 'rootfifth'); bro.pads[3][48] = 1;
-  s.parts = [intro, vers, ref, bro]; s.title = T.demoTitle;
+  s.parts = [intro, vers, ref]; s.title = T.demoTitle;
   const A = (p, reps=1) => ({id:newId(), part:p.id, reps, lyrics:''});
-  s.arr = [A(intro), A(vers, 2), A(ref), A(vers, 2), A(ref, 2), A(bro), A(ref, 2)];
+  s.arr = [A(intro), A(vers, 2), A(ref)];
   s.cur = 1; s.view = 'song';
   return s; }
 
@@ -1530,6 +1556,7 @@ function latencySec(){
   const c = S.ctx; return (c.outputLatency || c.baseLatency || 0) + (c.baseLatency || 0); }
 async function enableInput(){
   if (S.input) return true;
+  if (needVip('rec')) return false;
   ensureCtx();
   try {
     if (!navigator.mediaDevices?.getUserMedia) throw new Error('none');
@@ -2436,6 +2463,20 @@ function loadState(s, opts={}){
   syncTopbar(); if (S.g) applyMix(S.g); render();
   if (!opts.keepAudio) loadAudio(state.id); }
 
+/* ---------- VIP ----------
+   BRAND.vip is set only by editions that have members (Rockeskolen). Without it everything is open.
+   Locked for non-VIP: export of MIDI/WAV/sheet/ChordPro, more than one project, microphone recording. */
+const VIP = BRAND.vip || null;
+const vipOk = () => !VIP || VIP.isPro;
+function needVip(what){
+  if (vipOk()) return false;
+  $('#vText').textContent = T.vipText[what] || T.vipText.default;
+  $('#vUpgrade').href = VIP.upgradeUrl; const li = $('#vLogin'); li.href = VIP.loginUrl; li.hidden = VIP.loggedIn;
+  const box = VIP.html ? VIP.html() : ''; $('#vBox').innerHTML = box; $('#vLinks').hidden = !!box;
+  closeModals(); $('#vmodal').hidden = false; $('#vClose').focus(); return true; }
+const vipGate = (what, fn) => (...a) => { if (!needVip(what)) return fn(...a); };
+const vipBadge = el => { if (!vipOk()) el.append(h('span', {class:'vip-lock'}, T.vipBadge)); return el; };
+
 /* ---------- Projects ---------- */
 async function renderProjects(){
   const list = $('#plist'); list.textContent = '';
@@ -2449,12 +2490,15 @@ async function renderProjects(){
       h('div', {class:'pi-t'}, h('b', {}, r.title || T.untitled), h('span', {}, T.projMeta(r.parts, r.bars, fmtD(r.updated)))),
       h('div', {class:'pi-a'},
         isCur ? h('span', {class:'pi-open'}, T.isOpen) : h('button', {type:'button', class:'btn', onclick:()=>{ persist(); try { loadState(normalize(JSON.parse(r.state))); closeModals(); toast(T.opened(r.title)); } catch(e){ toast(T.openFailed); } }}, T.open),
-        h('button', {type:'button', class:'btn ghost', onclick:async ()=>{ const s = normalize(JSON.parse(r.state)); const old = s.id; s.id = newId(); s.title = (s.title || T.untitled) + T.copySuffix;
-          await copyAudio(old, s.id); await dbPut('projects', {id:s.id, title:s.title, updated:Date.now(), parts:r.parts, bars:r.bars, state:JSON.stringify(s)}); renderProjects(); toast(T.copied); }}, T.duplicate),
+        h('button', {type:'button', class:'btn ghost', onclick:vipGate('projects', async ()=>{ const s = normalize(JSON.parse(r.state)); const old = s.id; s.id = newId(); s.title = (s.title || T.untitled) + T.copySuffix;
+          await copyAudio(old, s.id); await dbPut('projects', {id:s.id, title:s.title, updated:Date.now(), parts:r.parts, bars:r.bars, state:JSON.stringify(s)}); renderProjects(); toast(T.copied); })}, T.duplicate),
         del))); } }
 /* Full reset: the studio as on the first visit — the example song with default sounds, mix and settings —
    opened as a new project. Saved projects, takes and own sounds are kept. */
-function startOver(){ chordSel = {b:0, i:0}; newProject(exampleState()); window.scrollTo({top:0}); toast(T.resetDone); }
+async function startOver(){
+  const replace = !vipOk(), old = state.id;
+  chordSel = {b:0, i:0}; newProject(exampleState()); window.scrollTo({top:0});
+  if (replace){ await deleteProject(old); toast(T.resetReplaced); } else toast(T.resetDone); }
 /* Delete everything: clears this edition's current project and the whole project library (projects, takes,
    own sounds), then starts over. Older storage keys from earlier versions are left alone, since another page
    on the same site may still need them; they are only read when the current key is empty, and it is written again right away. */
@@ -2503,21 +2547,25 @@ function initShell(){
   const reps = () => +$('#reps').value;
   const busy = (btn, fn) => async () => { if (btn.disabled) return; btn.disabled = true; const b = btn.querySelector('b'), t = b.textContent; b.textContent = T.working;
     try { await fn(); } catch(e){ note.hidden = false; note.textContent = T.wentWrong(e?.message || e); } finally { btn.disabled = false; b.textContent = t; } };
-  $('#xMidi').addEventListener('click', busy($('#xMidi'), ()=>offerFile(projectName(what) + '.mid', buildMidi(what, reps()))));
-  $('#xWav').addEventListener('click', busy($('#xWav'), async ()=>offerFile(projectName(what) + '.wav', await renderWav(what, reps()))));
-  $('#xSheet').addEventListener('click', busy($('#xSheet'), ()=>offerFile(projectName('song') + '-' + T.fileSheet + '.html', new Blob([sheetHTML()], {type:'text/html'}))));
-  $('#xPro').addEventListener('click', busy($('#xPro'), ()=>offerFile(projectName('song') + '.chopro', new Blob([chordProText()], {type:'text/plain'}))));
+  vipBadge($('#xMidi b')); $('#xMidi').addEventListener('click', vipGate('export', busy($('#xMidi'), ()=>offerFile(projectName(what) + '.mid', buildMidi(what, reps())))));
+  vipBadge($('#xWav b')); $('#xWav').addEventListener('click', vipGate('export', busy($('#xWav'), async ()=>offerFile(projectName(what) + '.wav', await renderWav(what, reps())))));
+  vipBadge($('#xSheet b')); $('#xSheet').addEventListener('click', vipGate('export', busy($('#xSheet'), ()=>offerFile(projectName('song') + '-' + T.fileSheet + '.html', new Blob([sheetHTML()], {type:'text/html'})))));
+  vipBadge($('#xPro b')); $('#xPro').addEventListener('click', vipGate('export', busy($('#xPro'), ()=>offerFile(projectName('song') + '.chopro', new Blob([chordProText()], {type:'text/plain'})))));
   $('#xSave').addEventListener('click', busy($('#xSave'), ()=>offerFile(projectName('song') + '.json', new Blob([JSON.stringify(state, null, 1)], {type:'application/json'}))));
-  $('#xOpen').addEventListener('click', ()=>$('#openFile').click());
+  $('#xOpen').addEventListener('click', vipGate('projects', ()=>$('#openFile').click()));
   $('#openFile').addEventListener('change', async e=>{ const f = e.target.files[0]; e.target.value = ''; if (!f) return;
     try { const s = normalize(JSON.parse(await f.text())); newProject(s); toast(T.openedAsNew(f.name)); }
     catch(err){ note.hidden = false; note.textContent = T.notAProject; } });
   // Projects modal
   $('#btnProjects').addEventListener('click', ()=>{ $('#pmodal').hidden = false; renderProjects(); $('#pClose').focus(); });
   $('#pClose').addEventListener('click', closeModals);
-  $('#pNew').addEventListener('click', ()=>{ const s = blankState(); s.key = {...state.key}; s.bpm = state.bpm; s.meter = state.meter; newProject(s); toast(T.newProjToast); });
-  $('#pDemo').addEventListener('click', ()=>{ newProject(exampleState()); toast(T.demoOpened); });
-  $('#btnReset').addEventListener('click', startOver);
+  $('#pNew').addEventListener('click', vipGate('projects', ()=>{ const s = blankState(); s.key = {...state.key}; s.bpm = state.bpm; s.meter = state.meter; newProject(s); toast(T.newProjToast); }));
+  $('#pDemo').addEventListener('click', vipGate('projects', ()=>{ newProject(exampleState()); toast(T.demoOpened); }));
+  vipBadge($('#pNew')); vipBadge($('#pDemo'));
+  // Without VIP there is only one project, so Full reset replaces it and asks first
+  if (vipOk()) $('#btnReset').addEventListener('click', startOver);
+  else { $('#btnReset').title = T.resetNoteOne; twoStep($('#btnReset'), T.resetBtn, T.resetConfirmOne, startOver); }
+  $('#vClose').addEventListener('click', closeModals);
   twoStep($('#btnWipe'), T.wipeBtn, T.wipeConfirm, wipeAll);
   // Audio files (sampler pads + recording track)
   $('#audioFile').addEventListener('change', async e=>{ const f = e.target.files[0], target = e.target.dataset.target; e.target.value = ''; if (!f) return;
