@@ -407,6 +407,7 @@ select{height:34px;border-radius:8px;border:1px solid var(--line);background:var
 .xwhat{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end}
 .reset{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;border-top:1px solid var(--line);padding-top:12px;color:var(--muted);font-size:12.5px}
 .reset .btn{flex:none}
+.reset + .reset{border-top:0;padding-top:0}
 @media (max-width:640px){
   .ccard.split{grid-column:auto}
   .ablk{width:calc(50% - 4px)}
@@ -498,7 +499,8 @@ select{height:34px;border-radius:8px;border:1px solid var(--line);background:var
     <div class="row"><button class="btn primary" id="pNew" data-t="pNew"></button><button class="btn" id="pDemo" data-t="pDemo"></button></div>
     <div class="plist" id="plist"></div>
     <p class="notice" data-t="pNote"></p>
-    <div class="reset"><button type="button" class="btn warn" id="pReset" data-t="resetBtn"></button><span data-t="resetNote"></span></div>
+    <div class="reset"><button type="button" class="btn" id="pReset" data-t="resetBtn"></button><span data-t="resetNote"></span></div>
+    <div class="reset"><button type="button" class="btn warn" id="pWipe" data-t="wipeBtn"></button><span data-t="wipeNote"></span></div>
   </div>
 </div>
 <div class="toast" id="toast" hidden role="status" aria-live="polite"></div>
@@ -710,9 +712,12 @@ const T = {
   meterToast:m=>`Taktart ${m}`,
   working:'Jobber …', wentWrong:m=>'Noe gikk galt: ' + m,
   openedAsNew:f=>'Åpnet ' + f + ' som nytt prosjekt', notAProject:'Filen kunne ikke leses som et prosjekt fra Musikkstudio.',
-  resetBtn:'Full reset', resetConfirm:'Bekreft: slett alt',
-  resetNote:'Sletter alle prosjekter, opptak og egne lyder i denne nettleseren, og starter studioet slik det var første gang.',
-  resetDone:'Studioet er nullstilt',
+  resetBtn:'Full reset',
+  resetNote:'Starter studioet slik det er første gang, med eksempellåta og standard lyder, miks og innstillinger. Prosjektene dine blir liggende.',
+  resetDone:'Studioet er tilbake i startposisjon. Forrige prosjekt ligger under Prosjekter.',
+  wipeBtn:'Slett alt', wipeConfirm:'Bekreft: slett alt',
+  wipeNote:'Sletter alle prosjekter, opptak og egne lyder i denne nettleseren.',
+  wipeDone:'Alt er slettet. Studioet er tilbake i startposisjon.',
   newProjToast:'Nytt prosjekt', demoOpened:'Eksempelet er åpnet som nytt prosjekt',
   loaded:f=>'Lastet inn ' + f, noAudio:'Fant ikke lyd i filen. Prøv WAV, MP3, M4A eller OGG.',
 };
@@ -2452,17 +2457,19 @@ async function renderProjects(){
         h('button', {type:'button', class:'btn ghost', onclick:async ()=>{ const s = normalize(JSON.parse(r.state)); const old = s.id; s.id = newId(); s.title = (s.title || T.untitled) + T.copySuffix;
           await copyAudio(old, s.id); await dbPut('projects', {id:s.id, title:s.title, updated:Date.now(), parts:r.parts, bars:r.bars, state:JSON.stringify(s)}); renderProjects(); toast(T.copied); }}, T.duplicate),
         del))); } }
-/* Full reset: back to the first visit. Clears this edition's current project and the whole project
-   library (projects, takes, own sounds), then opens the example with default sounds, mix and settings.
-   Older storage keys from earlier versions are left alone, since another page may still need them;
-   they are only read when the current key is empty, and it is written again right away. */
-async function fullReset(){
+/* Full reset: the studio as on the first visit — the example song with default sounds, mix and settings —
+   opened as a new project. Saved projects, takes and own sounds are kept. */
+function startOver(){ chordSel = {b:0, i:0}; newProject(exampleState()); window.scrollTo({top:0}); toast(T.resetDone); }
+/* Delete everything: clears this edition's current project and the whole project library (projects, takes,
+   own sounds), then starts over. Older storage keys from earlier versions are left alone, since another page
+   on the same site may still need them; they are only read when the current key is empty, and it is written again right away. */
+async function wipeAll(){
   if (S.rec) stopRecording(); if (S.playing) stopTransport();
   clearTimeout(saveTimer); saveTimer = null; S.pending = [];
   try { localStorage.removeItem(LS_KEY); } catch(e){}
   await dbDo('projects', 'readwrite', st=>st.clear()); await dbDo('audio', 'readwrite', st=>st.clear());
   S.takes = []; S.userBuf = []; chordSel = {b:0, i:0};
-  loadState(exampleState(), {keepAudio:true}); closeModals(); window.scrollTo({top:0}); toast(T.resetDone); }
+  loadState(exampleState(), {keepAudio:true}); closeModals(); window.scrollTo({top:0}); toast(T.wipeDone); }
 function newProject(s){ persist(); s.id = newId(); S.takes = []; S.userBuf = []; loadState(s, {keepAudio:true}); closeModals(); }
 function closeModals(){ for (const m of document.querySelectorAll('.modal')) m.hidden = true; }
 
@@ -2515,7 +2522,8 @@ function initShell(){
   $('#pClose').addEventListener('click', closeModals);
   $('#pNew').addEventListener('click', ()=>{ const s = blankState(); s.key = {...state.key}; s.bpm = state.bpm; s.meter = state.meter; newProject(s); toast(T.newProjToast); });
   $('#pDemo').addEventListener('click', ()=>{ newProject(exampleState()); toast(T.demoOpened); });
-  twoStep($('#pReset'), T.resetBtn, T.resetConfirm, fullReset);
+  $('#pReset').addEventListener('click', startOver);
+  twoStep($('#pWipe'), T.wipeBtn, T.wipeConfirm, wipeAll);
   // Audio files (sampler pads + recording track)
   $('#audioFile').addEventListener('change', async e=>{ const f = e.target.files[0], target = e.target.dataset.target; e.target.value = ''; if (!f) return;
     ensureCtx();
