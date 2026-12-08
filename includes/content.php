@@ -21,6 +21,13 @@ function rs_meta_from_text(?string $text): string {
 function rs_tools(): array {
     return [
         [
+            'title' => 'Musikkstudio', 'slug' => 'musikkstudio', 'category' => 'Låtskriving',
+            'product_status' => 'Ny', 'app_url' => '/studio/', 'cta_label' => 'Åpne Musikkstudio',
+            'short_description' => 'Lag hele låter i nettleseren: deler og arrangement, akkordmaskin, trommer, bass, synth og sampler.',
+            'body' => "Bygg låta del for del med intro, vers og refreng. Velg akkorder med forslag fra akkordmaskinen, lag trommer, bass og synth, og hør alt sammen i arrangementet.\n\nStudioet er gratis å bruke. Med VIP kan du lagre flere prosjekter, gjøre opptak med mikrofon og eksportere til MIDI, lydfil, akkordark og ChordPro.", 'image' => '/images/share/musikkstudio.jpg',
+            'show_on_home' => true, 'sort_order' => 60,
+        ],
+        [
             'title' => 'ChordFlow', 'slug' => 'chordflow', 'category' => 'Låtskriving',
             'product_status' => 'Ny', 'app_url' => '/tools/chordflow/', 'cta_label' => 'Åpne ChordFlow',
             'short_description' => 'Lag akkordrekker som passer stemningen i låten. Velg toneart, lytt og behold akkordene du liker mens du prøver nye varianter. Se tonene på pianoet og last ned resultatet som MIDI.',
