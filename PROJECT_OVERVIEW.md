@@ -54,7 +54,7 @@ Dato: 2026-06-08
 - `/tools/chordlog/`
 - `/tools/symbols/`
 - `/tools/charts/charts.php`
-- `/tools/instruments/piano_playable.php`
+- `/tools/instruments/piano/` (gamle `piano_playable.php` sender videre hit)
 
 ### Finnes i ChordLink og boer sammenlignes
 
@@ -71,7 +71,6 @@ Dato: 2026-06-08
 
 - Rockeskolen mangler ChordLink-stien `/tools/wheels/chords/`.
 - Rockeskolen har `/tools/frequencer/`, `/tools/visualizers/`, `/tools/games/mahjong/`, `/tools/generators/suno.php`, `/tools/theory/` og `/tools/notes/`, som ikke finnes tilsvarende i ChordLink-repoets `tools`-struktur.
-- ChordLink har `/tools/instruments/piano/`, mens Rockeskolen bruker `/tools/instruments/piano_playable.php`.
 - ChordLink har `/tools/tuners/fork/` og `/tools/tuners/pro/`, mens Rockeskolen foreloepig har tuner-filer direkte under `/tools/tuners/`.
 
 ### Uferdige, dupliserte eller eksperimentelle kandidater
