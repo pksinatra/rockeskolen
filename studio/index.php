@@ -20,18 +20,18 @@ header('Content-Language: nb');
 <meta property="og:title" content="Rockeskolens Musikkstudio – lag låter i nettleseren">
 <meta property="og:description" content="Deler, arrangement, akkordmaskin med forslag, trommer, bass, synth og sampler i ett låtstudio, uten installasjon. Eksport, opptak og flere prosjekter med VIP.">
 <meta property="og:url" content="https://rockeskolen.com/studio/">
-<meta property="og:image" content="https://rockeskolen.com/images/share/musikkstudio.jpg">
-<meta property="og:image:secure_url" content="https://rockeskolen.com/images/share/musikkstudio.jpg">
+<meta property="og:image" content="https://rockeskolen.com/images/share/musikkstudio-v2.jpg">
+<meta property="og:image:secure_url" content="https://rockeskolen.com/images/share/musikkstudio-v2.jpg">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="Rockeskolens Musikkstudio med arrangement, akkordmaskin og spor for trommer, bass og synth">
+<meta property="og:image:alt" content="Rockeskolens Musikkstudio med trommemaskinen og spor for trommer, bass, synth, akkordmaskin og sampler">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Rockeskolens Musikkstudio – lag låter i nettleseren">
 <meta name="twitter:description" content="Deler, arrangement, akkordmaskin med forslag, trommer, bass, synth og sampler i ett låtstudio, uten installasjon. Eksport, opptak og flere prosjekter med VIP.">
-<meta name="twitter:image" content="https://rockeskolen.com/images/share/musikkstudio.jpg">
-<meta name="twitter:image:alt" content="Rockeskolens Musikkstudio med arrangement, akkordmaskin og spor for trommer, bass og synth">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Rockeskolens Musikkstudio","url":"https://rockeskolen.com/studio/","image":"https://rockeskolen.com/images/share/musikkstudio.jpg","description":"Låtstudio i nettleseren for akkordbasert komponering, med deler og arrangement, akkordmaskin med forslag, trommemaskin, bass, synth, sampler, opptak og MIDI-eksport.","applicationCategory":"MultimediaApplication","operatingSystem":"Alle (nettleser)","inLanguage":"nb","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"NOK"},"publisher":{"@type":"Organization","name":"Rockeskolen","url":"https://rockeskolen.com/"}}</script>
+<meta name="twitter:image" content="https://rockeskolen.com/images/share/musikkstudio-v2.jpg">
+<meta name="twitter:image:alt" content="Rockeskolens Musikkstudio med trommemaskinen og spor for trommer, bass, synth, akkordmaskin og sampler">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Rockeskolens Musikkstudio","url":"https://rockeskolen.com/studio/","image":"https://rockeskolen.com/images/share/musikkstudio-v2.jpg","description":"Låtstudio i nettleseren for akkordbasert komponering, med deler og arrangement, akkordmaskin med forslag, trommemaskin, bass, synth, sampler, opptak og MIDI-eksport.","applicationCategory":"MultimediaApplication","operatingSystem":"Alle (nettleser)","inLanguage":"nb","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"NOK"},"publisher":{"@type":"Organization","name":"Rockeskolen","url":"https://rockeskolen.com/"}}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap">
 <link rel="stylesheet" href="/tools/shared/site.css?v=20261130-1">
