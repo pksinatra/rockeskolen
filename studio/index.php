@@ -89,6 +89,7 @@ select,input{font:inherit;color:inherit}
 .brand svg{flex:none}
 .brand b{font:700 17px var(--f-display);letter-spacing:-.01em;display:block;line-height:1.1}
 .brand span{font:500 11px var(--f-mono);color:var(--muted);letter-spacing:.08em;text-transform:uppercase}
+.brand b .beta-tag{display:inline-block;margin-left:8px;padding:2px 7px;border-radius:999px;background:var(--accent);color:var(--accent-fg);font:800 10px/1.4 var(--f-body);letter-spacing:.08em;text-transform:uppercase;vertical-align:3px}
 .transport{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px}
 .play{width:46px;height:46px;border-radius:50%;background:var(--accent);color:var(--accent-fg);display:grid;place-items:center;box-shadow:var(--shadow);flex:none}
 .play[aria-pressed="true"]{background:var(--fg);color:var(--bg)}
@@ -2616,6 +2617,7 @@ function initShell(){
 function applyStaticTexts(){
   document.documentElement.lang = BRAND.lang;
   document.querySelectorAll('[data-b]').forEach(el=>{ el.textContent = BRAND[el.dataset.b]; });
+  if (BRAND.badge) document.querySelector('.brand b[data-b="name"]')?.append(h('span', {class:'beta-tag', title:BRAND.badgeTitle || ''}, BRAND.badge));
   document.querySelectorAll('[data-t]').forEach(el=>{ el.textContent = T[el.dataset.t]; });
   document.querySelectorAll('[data-th]').forEach(el=>{ el.innerHTML = T[el.dataset.th]; });
   document.querySelectorAll('[data-ta]').forEach(el=>{ el.setAttribute('aria-label', T[el.dataset.ta]); });
