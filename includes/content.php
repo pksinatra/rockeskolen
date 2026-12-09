@@ -24,7 +24,7 @@ function rs_tools(): array {
             'title' => 'Musikkstudio', 'slug' => 'musikkstudio', 'category' => 'Låtskriving',
             'product_status' => 'Ny', 'app_url' => '/studio/', 'cta_label' => 'Åpne Musikkstudio',
             'short_description' => 'Lag hele låter i nettleseren: deler og arrangement, akkordmaskin, trommer, bass, synth og sampler.',
-            'body' => "Bygg låta del for del med intro, vers og refreng. Velg akkorder med forslag fra akkordmaskinen, lag trommer, bass og synth, og hør alt sammen i arrangementet.\n\nStudioet er gratis å bruke. Med VIP kan du lagre flere prosjekter, gjøre opptak med mikrofon og eksportere til MIDI, lydfil, akkordark og ChordPro.", 'image' => '/images/share/musikkstudio.jpg',
+            'body' => "Bygg låta del for del med intro, vers og refreng. Velg akkorder med forslag fra akkordmaskinen, lag trommer, bass og synth, og hør alt sammen i arrangementet.\n\nGratis: alle spor og lyder, akkordhjernen, deler og arrangement, avspilling og ett prosjekt lagret i nettleseren. Med VIP kan du lagre flere prosjekter, eksportere til MIDI, WAV og ChordPro, gjøre opptak med tagninger, bruke egne lydfiler i sampleren og skrive ut akkordark.", 'image' => '/images/musikkstudio-promo-v2.jpg',
             'show_on_home' => true, 'sort_order' => 60,
         ],
         [
