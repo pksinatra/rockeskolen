@@ -457,6 +457,7 @@ a.brand:hover b{color:var(--accent)}
 </head>
 <body>
 
+<script>try{var t=localStorage.getItem("studio-theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}catch(e){}</script>
 <div class="app">
   <header class="top">
     <div class="brand">
@@ -473,6 +474,7 @@ a.brand:hover b{color:var(--accent)}
       <label class="swing"><span class="ctl-l"><span data-t="swing"></span> <output id="swingOut">0</output></span><input id="swing" type="range" min="0" max="100" step="1"></label>
       <button id="btnUndo" class="tbtn" data-ta="undo" data-tt="undoTitle" disabled><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M7 4L3 8l4 4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><path d="M3.5 8H11a4 4 0 0 1 0 8H8" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></button>
       <button id="btnRedo" class="tbtn" data-ta="redo" data-tt="redoTitle" disabled><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M11 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/><path d="M14.5 8H7a4 4 0 0 0 0 8h3" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></button>
+      <button id="btnTheme" class="tbtn" data-ta="toDark" data-tt="toDark"></button>
       <button id="btnReset" class="btn" data-t="resetBtn" data-tt="resetNote"></button>
       <button id="btnWipe" class="btn warn" data-t="wipeBtn" data-tt="wipeNote"></button>
       <button id="btnProjects" class="btn" data-t="projects"></button>
@@ -541,6 +543,7 @@ const BRAND = {
   dbName:'rockeskolen-musikkstudio',
   filePrefix:'musikkstudio',
   sheetFooter:'Laget i Rockeskolens Musikkstudio – rockeskolen.com/studio',
+  themeToggle:false,   // Rockeskolen er alltid mørkt
   asciiChords:true,   // Rockeskolen: akkordnavn og tonearter som Bb, F#m og Eb-dur; enkelttoner beholder ♭/♯
   // VIP: satt av PHP (tools/shared/bootstrap.php). Uten den (lokal test uten PHP-oppsett) er alt åpent.
   vip: typeof window.CL_IS_PRO === 'boolean' ? {isPro:window.CL_IS_PRO, loggedIn:!!window.CL_IS_LOGGED_IN,
@@ -554,6 +557,7 @@ const T = {
   tempo:'Tempo', tempoDown:'Senk tempo', tempoUp:'Øk tempo', perMin:'/min',
   metronome:'Metronom', meter:'Taktart', songKey:'Låtens toneart', swing:'Swing',
   undo:'Angre (⌘Z)', undoTitle:'Angre (⌘Z / Ctrl+Z)', redo:'Gjør om (⇧⌘Z)', redoTitle:'Gjør om (⇧⌘Z / Ctrl+Y)',
+  toLight:'Bytt til lys modus', toDark:'Bytt til mørk modus',
   projects:'Prosjekter', export:'Eksporter', tracksNav:'Spor',
   foot:'<span><kbd>Mellomrom</kbd> spill/stopp</span><span><kbd>⌘Z</kbd> angre · <kbd>⇧⌘Z</kbd> gjør om</span><span>Dobbelttrykk på en glidebryter for å nullstille</span><span>Prosjektene lagres automatisk i denne nettleseren</span>',
   close:'Lukk', xFrom:'Lyd og MIDI fra', xWhat:'Hva skal eksporteres', xSong:'Hele låta', xPart:'Delen', xPartNamed:n=>'Delen «' + n + '»', xReps:'Gjentakelser av delen',
@@ -2441,6 +2445,15 @@ function setLcd(it){
 function updatePlayBtn(){
   const b = $('#btnPlay'); b.setAttribute('aria-pressed', String(S.playing)); b.setAttribute('aria-label', S.playing ? T.stop : T.play);
   $('#icoPlay').innerHTML = S.playing ? '<rect x="4" y="4" width="10" height="10" rx="1.5" fill="currentColor"/>' : '<path d="M5 3.2v11.6c0 .6.7 1 1.2.7l9-5.8a.8.8 0 0 0 0-1.4l-9-5.8C5.7 2.2 5 2.6 5 3.2z" fill="currentColor"/>'; }
+/* Light/dark mode: the choice is stored per browser; without a choice the studio follows the system. Hidden when BRAND.themeToggle is false. */
+const ICO_SUN = '<svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="9" r="3.4" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M9 1.8v1.8M9 14.4v1.8M1.8 9h1.8M14.4 9h1.8M3.9 3.9l1.3 1.3M12.8 12.8l1.3 1.3M3.9 14.1l1.3-1.3M12.8 5.2l1.3-1.3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>';
+const ICO_MOON = '<svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M14.8 11.2A6.2 6.2 0 0 1 6.8 3.2a6.2 6.2 0 1 0 8 8z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>';
+function curTheme(){ return document.documentElement.dataset.theme || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'); }
+function syncThemeBtn(){ const b = $('#btnTheme'); if (!b || b.hidden) return; const dark = curTheme() === 'dark', l = dark ? T.toLight : T.toDark;
+  b.innerHTML = dark ? ICO_SUN : ICO_MOON; b.title = l; b.setAttribute('aria-label', l); }
+function toggleTheme(){ const next = curTheme() === 'dark' ? 'light' : 'dark'; document.documentElement.dataset.theme = next;
+  try { localStorage.setItem('studio-theme', next); } catch(e){}
+  syncThemeBtn(); render(); if (state.view === 'audio') drawWave(); }
 function updateUndoUI(){ const u = $('#btnUndo'), r = $('#btnRedo'); if (u) u.disabled = !H.undo.length; if (r) r.disabled = !H.redo.length; }
 const meterBuf = new Float32Array(512);
 function frame(){
@@ -2530,6 +2543,7 @@ function initShell(){
   sw.addEventListener('input', ()=>{ state.swing = +sw.value; swo.textContent = state.swing + T.pct; saveSoon(); });
   $('#btnPlay').addEventListener('click', togglePlay);
   $('#btnUndo').addEventListener('click', undo); $('#btnRedo').addEventListener('click', redo);
+  if (BRAND.themeToggle === false) $('#btnTheme').hidden = true; else { $('#btnTheme').addEventListener('click', toggleTheme); syncThemeBtn(); }
   document.addEventListener('keydown', e=>{
     const typing = ['INPUT','SELECT','TEXTAREA'].includes(e.target.tagName) || e.target.isContentEditable;
     const modalOpen = [...document.querySelectorAll('.modal')].some(m=>!m.hidden);
@@ -2582,7 +2596,7 @@ function initShell(){
   window.addEventListener('resize', ()=>{ clearTimeout(window.__rz); window.__rz = setTimeout(()=>{ if (['drums','bass','synth','sampler'].includes(state.view)) render(); else if (state.view === 'audio') drawWave(); }, 200); });
   window.addEventListener('pagehide', persist);
   document.addEventListener('visibilitychange', ()=>{ if (document.hidden) persist(); });
-  try { matchMedia('(prefers-color-scheme: dark)').addEventListener('change', ()=>state.view === 'audio' && drawWave()); } catch(e){}
+  try { matchMedia('(prefers-color-scheme: dark)').addEventListener('change', ()=>{ syncThemeBtn(); if (state.view === 'audio') drawWave(); }); } catch(e){}
 }
 
 /* Fill the static page from BRAND and T */
