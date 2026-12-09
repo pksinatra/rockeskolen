@@ -11,14 +11,14 @@ header('Content-Language: nb');
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#07080C">
 <title>Rockeskolens Musikkstudio – lag låter i nettleseren</title>
-<meta name="description" content="Bygg hele låter av akkorder rett i nettleseren. Rockeskolens Musikkstudio har deler og arrangement, akkordmaskin med forslag, trommemaskin, bass, synth, sampler, opptak og MIDI-eksport. Eksport, opptak og flere prosjekter krever VIP.">
+<meta name="description" content="Bygg hele låter av akkorder rett i nettleseren. Rockeskolens Musikkstudio har deler og arrangement, akkordmaskin med forslag, trommemaskin, bass, synth, sampler, opptak og MIDI-eksport. Eksport, opptak, flere prosjekter og egne lydfiler krever VIP.">
 <link rel="canonical" href="https://rockeskolen.com/studio/">
 <link rel="icon" type="image/png" href="/images/rockeskolen-r-icon.png">
 <meta property="og:locale" content="nb_NO">
 <meta property="og:site_name" content="Rockeskolen">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Rockeskolens Musikkstudio – lag låter i nettleseren">
-<meta property="og:description" content="Deler, arrangement, akkordmaskin med forslag, trommer, bass, synth, sampler og opptak i ett låtstudio. Gratis å bruke, uten installasjon. Eksport og opptak med VIP.">
+<meta property="og:description" content="Deler, arrangement, akkordmaskin med forslag, trommer, bass, synth og sampler i ett låtstudio, uten installasjon. Eksport, opptak og flere prosjekter med VIP.">
 <meta property="og:url" content="https://rockeskolen.com/studio/">
 <meta property="og:image" content="https://rockeskolen.com/images/share/musikkstudio.jpg">
 <meta property="og:image:secure_url" content="https://rockeskolen.com/images/share/musikkstudio.jpg">
@@ -28,7 +28,7 @@ header('Content-Language: nb');
 <meta property="og:image:alt" content="Rockeskolens Musikkstudio med arrangement, akkordmaskin og spor for trommer, bass og synth">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Rockeskolens Musikkstudio – lag låter i nettleseren">
-<meta name="twitter:description" content="Deler, arrangement, akkordmaskin med forslag, trommer, bass, synth, sampler og opptak i ett låtstudio. Gratis å bruke, uten installasjon. Eksport og opptak med VIP.">
+<meta name="twitter:description" content="Deler, arrangement, akkordmaskin med forslag, trommer, bass, synth og sampler i ett låtstudio, uten installasjon. Eksport, opptak og flere prosjekter med VIP.">
 <meta name="twitter:image" content="https://rockeskolen.com/images/share/musikkstudio.jpg">
 <meta name="twitter:image:alt" content="Rockeskolens Musikkstudio med arrangement, akkordmaskin og spor for trommer, bass og synth">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Rockeskolens Musikkstudio","url":"https://rockeskolen.com/studio/","image":"https://rockeskolen.com/images/share/musikkstudio.jpg","description":"Låtstudio i nettleseren for akkordbasert komponering, med deler og arrangement, akkordmaskin med forslag, trommemaskin, bass, synth, sampler, opptak og MIDI-eksport.","applicationCategory":"MultimediaApplication","operatingSystem":"Alle (nettleser)","inLanguage":"nb","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"NOK"},"publisher":{"@type":"Organization","name":"Rockeskolen","url":"https://rockeskolen.com/"}}</script>
@@ -757,7 +757,7 @@ const T = {
   wipeNote:'Sletter alle prosjekter, opptak og egne lyder i denne nettleseren.',
   wipeDone:'Alt er slettet. Studioet er tilbake i startposisjon.',
   vipTitle:'Krever VIP', vipUpgrade:'Bli VIP', vipLogin:'Logg inn', vipBadge:'VIP',
-  vipText:{export:'Eksport til MIDI, lydfil, akkordark og ChordPro krever VIP.', projects:'Å lagre mer enn ett prosjekt krever VIP.', rec:'Opptak med mikrofon krever VIP.', default:'Dette krever VIP.'},
+  vipText:{export:'Eksport til MIDI, WAV og ChordPro krever VIP.', sheet:'Akkordark for utskrift krever VIP.', projects:'Å lagre mer enn ett prosjekt krever VIP.', rec:'Opptak med tagninger krever VIP.', samples:'Egne lydfiler i sampleren krever VIP.', default:'Dette krever VIP.'},
   resetNoteOne:'Erstatter prosjektet ditt med eksempellåta og standardinnstillinger.',
   resetConfirmOne:'Bekreft: erstatt prosjektet', resetReplaced:'Studioet er tilbake i startposisjon.',
   newProjToast:'Nytt prosjekt', demoOpened:'Eksempelet er åpnet som nytt prosjekt',
@@ -2289,7 +2289,7 @@ function renderSampler(panel){
     const b = h('button', {type:'button', class:'pad' + (i === sm.sel ? ' sel' : '') + (empty ? ' empty' : '')},
       h('span', {class:'pad-n'}, padName(i)), h('span', {class:'pad-k'}, h('span', {}, T.padN(i+1)), h('span', {}, x.mode === 'bar' ? T.padLoop : empty ? T.padLoad : '')));
     b.addEventListener('click', ()=>{ const same = sm.sel === i; sm.sel = i; saveSoon();
-      if (empty){ loadPadIndex = i; $('#audioFile').dataset.target = 'pad'; $('#audioFile').click(); }
+      if (empty && !needVip('samples')){ loadPadIndex = i; $('#audioFile').dataset.target = 'pad'; $('#audioFile').click(); }
       else { audition((g,t)=>playSample(g, i, t)); b.classList.add('hit'); setTimeout(()=>b.classList.remove('hit'), 140); }
       if (!same) render(); });
     pads.append(b); });
@@ -2299,7 +2299,7 @@ function renderSampler(panel){
     slider({label:T.pitch, min:-12, max:12, step:1, value:pd.pitch, reset:0, fmt:v=>signed(v, T.semi), onInput:v=>{ pd.pitch = v; saveSoon(); }, onChange:()=>audition((g,t)=>playSample(g, sm.sel, t))}),
     slider({label:T.level, min:-30, max:6, step:.5, value:pd.db, reset:0, fmt:fmtDb, onInput:v=>{ pd.db = v; saveSoon(); }}),
     seg({label:T.playback, value:pd.mode, options:[['one',T.oneShot],['bar',T.loopBar]], onChange:v=>{ pd.mode = v; saveSoon(); render(); }}),
-    h('button', {class:'btn', onclick:()=>{ loadPadIndex = sm.sel; $('#audioFile').dataset.target = 'pad'; $('#audioFile').click(); }}, T.loadFile),
+    vipBadge(h('button', {class:'btn', onclick:vipGate('samples', ()=>{ loadPadIndex = sm.sel; $('#audioFile').dataset.target = 'pad'; $('#audioFile').click(); })}, T.loadFile)),
     h('button', {class:'btn warn', onclick:()=>{ p.pads.forEach(r=>r.fill(0)); changed(); render(); }}, T.clearPattern)));
   const g = stepGrid(sm.pads.map((x, i)=>({label:`${i+1} ${padName(i)}`, cells:p.pads[i], audition:()=>audition((gg,t)=>playSample(gg, i, t))})), p, (ri, slot)=>{
     const a = p.pads[ri]; a[slot] = a[slot] ? 0 : 1; if (a[slot]) audition((gg,t)=>playSample(gg, ri, t)); changed(); });
@@ -2352,7 +2352,7 @@ function renderAudio(panel){
   mine.forEach(tk => takes.append(h('button', {type:'button', class:'take', 'aria-pressed':String(tk.id === p.take), onclick:()=>{ p.take = tk.id; saveSoon(); render(); }}, tk.name)));
   if (mine.length) takes.append(h('button', {class:'btn ghost', style:'height:32px', onclick:()=>{ p.take = null; saveSoon(); render(); }}, T.none));
   const selTk = takeOf(p); if (selTk) takes.append(h('button', {class:'btn warn', style:'height:32px', onclick:()=>{ deleteTake(selTk); render(); }}, T.delSelected));
-  takes.append(h('button', {class:'btn', style:'height:32px', onclick:()=>{ $('#audioFile').dataset.target = 'audio'; $('#audioFile').click(); }}, T.importFile));
+  takes.append(vipBadge(h('button', {class:'btn', style:'height:32px', onclick:vipGate('rec', ()=>{ $('#audioFile').dataset.target = 'audio'; $('#audioFile').click(); })}, T.importFile)));
   panel.append(takes);
   panel.append(h('div', {class:'wave'}, h('canvas', {id:'waveCv'}), h('div', {class:'wph', id:'wavePh'}), h('div', {class:'wempty', id:'waveEmpty'}, T.noTake)));
   panel.append(h('div', {class:'ctls'},
@@ -2494,8 +2494,9 @@ function loadState(s, opts={}){
   if (!opts.keepAudio) loadAudio(state.id); }
 
 /* ---------- VIP ----------
-   BRAND.vip is set only by editions that have members (Rockeskolen). Without it everything is open.
-   Locked for non-VIP: export of MIDI/WAV/sheet/ChordPro, more than one project, microphone recording. */
+   BRAND.vip is set by PHP in editions with members (ChordLink: pro/vip, Rockeskolen: vip). Without it everything is open.
+   Free: all tracks and sounds, the Chord brain, parts and arrangement, playback and one project in the browser.
+   Members: more projects, export (MIDI, WAV, ChordPro), chord sheet, recording with takes and own audio files in the sampler.  */
 const VIP = BRAND.vip || null;
 const vipOk = () => !VIP || VIP.isPro;
 function needVip(what){
@@ -2580,7 +2581,7 @@ function initShell(){
     try { await fn(); } catch(e){ note.hidden = false; note.textContent = T.wentWrong(e?.message || e); } finally { btn.disabled = false; b.textContent = t; } };
   vipBadge($('#xMidi b')); $('#xMidi').addEventListener('click', vipGate('export', busy($('#xMidi'), ()=>offerFile(projectName(what) + '.mid', buildMidi(what, reps())))));
   vipBadge($('#xWav b')); $('#xWav').addEventListener('click', vipGate('export', busy($('#xWav'), async ()=>offerFile(projectName(what) + '.wav', await renderWav(what, reps())))));
-  vipBadge($('#xSheet b')); $('#xSheet').addEventListener('click', vipGate('export', busy($('#xSheet'), ()=>offerFile(projectName('song') + '-' + T.fileSheet + '.html', new Blob([sheetHTML()], {type:'text/html'})))));
+  vipBadge($('#xSheet b')); $('#xSheet').addEventListener('click', vipGate('sheet', busy($('#xSheet'), ()=>offerFile(projectName('song') + '-' + T.fileSheet + '.html', new Blob([sheetHTML()], {type:'text/html'})))));
   vipBadge($('#xPro b')); $('#xPro').addEventListener('click', vipGate('export', busy($('#xPro'), ()=>offerFile(projectName('song') + '.chopro', new Blob([chordProText()], {type:'text/plain'})))));
   $('#xSave').addEventListener('click', busy($('#xSave'), ()=>offerFile(projectName('song') + '.json', new Blob([JSON.stringify(state, null, 1)], {type:'application/json'}))));
   $('#xOpen').addEventListener('click', vipGate('projects', ()=>$('#openFile').click()));
