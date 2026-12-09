@@ -108,6 +108,8 @@ if ($rsPath !== '/' && $rsPath !== '/index.php') {
       </div>
     </section>
 
+    <?php include __DIR__ . '/includes/studio-promo.php'; ?>
+
     <section class="f-section" aria-labelledby="f-try-title">
       <div class="f-wrap f-try">
         <div class="f-try-copy">

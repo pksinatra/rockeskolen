@@ -9,7 +9,7 @@ use Symfony\Component\HttpKernel\Event\ResponseEvent;
 use Symfony\Component\HttpKernel\KernelEvents;
 
 /**
- * Adds the Musikk i praksis entry to the enhanced portal front page.
+ * Adds the Musikkstudio promo and the Musikk i praksis entry to the enhanced portal front page.
  */
 final class HomepagePracticeSubscriber implements EventSubscriberInterface {
 
@@ -41,6 +41,14 @@ final class HomepagePracticeSubscriber implements EventSubscriberInterface {
   </div>
 </section>
 HTML;
+
+    // Reklame for Musikkstudio, delt med forsiden på rockeskolen.com.
+    $promoFile = DRUPAL_ROOT . '/../includes/studio-promo.php';
+    if (is_file($promoFile)) {
+      ob_start();
+      include $promoFile;
+      $feature = (string) ob_get_clean() . $feature;
+    }
 
     $updated = preg_replace(
       '/(<a class="rs-symbol-feature")/i',
