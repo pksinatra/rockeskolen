@@ -1,4 +1,7 @@
 <?php
+require_once __DIR__ . '/members/config.php';
+$frontUser = current_user();
+
 // .htaccess sender alle stier som ikke finnes hit (gamle WordPress-permalenker).
 // Bare selve forsiden skal svare 200; alt annet får en ekte 404 med lenker videre.
 $rsPath = parse_url($_SERVER['REQUEST_URI'] ?? '/', PHP_URL_PATH) ?: '/';
@@ -16,7 +19,7 @@ if ($rsPath !== '/' && $rsPath !== '/index.php') {
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/includes/front.css?v=20261109-3">
+  <link rel="stylesheet" href="/includes/front.css?v=20261209-1">
 </head>
 <body class="rs-front">
 <?php include __DIR__ . '/includes/front-header.php'; ?>
@@ -69,7 +72,7 @@ if ($rsPath !== '/' && $rsPath !== '/index.php') {
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/includes/front.css?v=20261109-3">
+  <link rel="stylesheet" href="/includes/front.css?v=20261209-1">
 </head>
 <body class="rs-front">
 <?php include __DIR__ . '/includes/front-header.php'; ?>
@@ -104,6 +107,8 @@ if ($rsPath !== '/' && $rsPath !== '/index.php') {
         <div class="f-stat"><strong>FEIDE</strong><span>innlogging for skoler</span></div>
       </div>
     </section>
+
+    <?php include __DIR__ . '/includes/studio-promo.php'; ?>
 
     <section class="f-section" aria-labelledby="f-try-title">
       <div class="f-wrap f-try">
