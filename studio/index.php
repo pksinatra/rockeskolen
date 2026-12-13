@@ -756,7 +756,7 @@ const T = {
   resetDone:'Studioet er tilbake i startposisjon. Forrige prosjekt ligger under Prosjekter.',
   wipeBtn:'Slett alt', wipeConfirm:'Bekreft: slett alt',
   wipeNote:'Sletter alle prosjekter, opptak og egne lyder i denne nettleseren.',
-  wipeDone:'Alt er slettet. Studioet er tilbake i startposisjon.',
+  wipeDone:'Alt er slettet. Du har nå et tomt prosjekt.',
   vipTitle:'Krever VIP', vipUpgrade:'Bli VIP', vipLogin:'Logg inn', vipBadge:'VIP',
   vipText:{export:'Eksport til MIDI, WAV og ChordPro krever VIP.', sheet:'Akkordark for utskrift krever VIP.', projects:'Å lagre mer enn ett prosjekt krever VIP.', rec:'Opptak med tagninger krever VIP.', samples:'Egne lydfiler i sampleren krever VIP.', default:'Dette krever VIP.'},
   resetNoteOne:'Erstatter prosjektet ditt med eksempellåta og standardinnstillinger.',
@@ -2532,7 +2532,7 @@ async function startOver(){
   chordSel = {b:0, i:0}; newProject(exampleState()); window.scrollTo({top:0});
   if (replace){ await deleteProject(old); toast(T.resetReplaced); } else toast(T.resetDone); }
 /* Delete everything: clears this edition's current project and the whole project library (projects, takes,
-   own sounds), then starts over. Older storage keys from earlier versions are left alone, since another page
+   own sounds), then starts over with an empty project (Restore default is the one that loads the example song). Older storage keys from earlier versions are left alone, since another page
    on the same site may still need them; they are only read when the current key is empty, and it is written again right away. */
 async function wipeAll(){
   if (S.rec) stopRecording(); if (S.playing) stopTransport();
@@ -2540,7 +2540,7 @@ async function wipeAll(){
   try { localStorage.removeItem(LS_KEY); } catch(e){}
   await dbDo('projects', 'readwrite', st=>st.clear()); await dbDo('audio', 'readwrite', st=>st.clear());
   S.takes = []; S.userBuf = []; chordSel = {b:0, i:0};
-  loadState(exampleState(), {keepAudio:true}); closeModals(); window.scrollTo({top:0}); toast(T.wipeDone); }
+  loadState(blankState(), {keepAudio:true}); closeModals(); window.scrollTo({top:0}); toast(T.wipeDone); }
 function newProject(s){ persist(); s.id = newId(); S.takes = []; S.userBuf = []; loadState(s, {keepAudio:true}); closeModals(); }
 function closeModals(){ for (const m of document.querySelectorAll('.modal')) m.hidden = true; }
 
