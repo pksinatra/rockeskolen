@@ -273,3 +273,12 @@
     transition: none;
   }
 }
+
+/* Learning-path line on each series card at /musikk-i-perspektiv. */
+.rs-practice-series-card .rs-practice-path {
+  margin-top: 18px;
+  padding-top: 16px;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  font-size: 14px;
+  line-height: 1.45;
+}

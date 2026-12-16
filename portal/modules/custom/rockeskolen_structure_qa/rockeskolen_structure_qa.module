@@ -64,6 +64,9 @@ function rockeskolen_structure_qa_theme(): array {
     ],
     'rockeskolen_music_practice' => [
       'variables' => [
+        'lead' => NULL,
+        'base_path' => NULL,
+        'learning_paths' => FALSE,
         'series' => [],
         'categories' => [],
         'active_category' => NULL,

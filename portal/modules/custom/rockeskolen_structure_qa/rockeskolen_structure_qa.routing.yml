@@ -19,6 +19,14 @@ rockeskolen_structure_qa.music_practice:
   requirements:
     _permission: 'access content'
 
+rockeskolen_structure_qa.music_perspective:
+  path: '/musikk-i-perspektiv'
+  defaults:
+    _controller: '\Drupal\rockeskolen_structure_qa\Controller\MusicPracticeController::perspective'
+    _title: 'Musikk i perspektiv'
+  requirements:
+    _permission: 'access content'
+
 rockeskolen_structure_qa.sitemap:
   path: '/sitemap.xml'
   defaults:

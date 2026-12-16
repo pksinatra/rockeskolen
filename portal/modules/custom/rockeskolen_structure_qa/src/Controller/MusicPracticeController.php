@@ -17,11 +17,16 @@ use Symfony\Component\DependencyInjection\ContainerInterface;
 use Symfony\Component\HttpFoundation\RequestStack;
 
 /**
- * Builds the dynamic landing page for practical music articles.
+ * Builds the dynamic landing pages for Musikk i praksis and Musikk i perspektiv.
  */
 final class MusicPracticeController extends ControllerBase {
 
   private const PAGE_SIZE = 12;
+
+  /**
+   * The content type of the archive being built.
+   */
+  private string $bundle = 'musikk_i_praksis';
 
   private const CATEGORY_ORDER = [
     'Låtskriving',
@@ -50,16 +55,52 @@ final class MusicPracticeController extends ControllerBase {
     );
   }
 
+  private const PERSPECTIVE_LEAD = 'Musikkhistorie, sjangre og tradisjoner – om hvordan musikken har utviklet seg, og hva som former den i dag.';
+
   /**
-   * Returns the access-aware, filterable article archive.
+   * Returns the access-aware, filterable Musikk i praksis archive.
    */
   public function view(): array {
+    return $this->archive(
+      'musikk_i_praksis',
+      'musikk_i_praksis',
+      'rockeskolen_structure_qa.music_practice',
+      NULL,
+      FALSE,
+    );
+  }
+
+  /**
+   * Returns the access-aware Musikk i perspektiv archive.
+   */
+  public function perspective(): array {
+    return $this->archive(
+      'musikk_i_perspektiv',
+      NULL,
+      'rockeskolen_structure_qa.music_perspective',
+      self::PERSPECTIVE_LEAD,
+      TRUE,
+    );
+  }
+
+  /**
+   * Builds one archive for a content type, with optional topic filters.
+   *
+   * With $learning_paths, each series is shown as a learning path (number of
+   * parts and a link to part 1), as on /musikkteori, and the flat article list
+   * is left out.
+   */
+  private function archive(string $bundle, ?string $topic_vocabulary, string $route, ?string $lead, bool $learning_paths): array {
+    $this->bundle = $bundle;
+    $cache_tags = [
+      'node_list:' . $bundle,
+      'taxonomy_term_list:artikkelserier',
+    ];
+    if ($topic_vocabulary !== NULL) {
+      $cache_tags[] = 'taxonomy_term_list:' . $topic_vocabulary;
+    }
     $cacheability = (new CacheableMetadata())
-      ->addCacheTags([
-        'node_list:musikk_i_praksis',
-        'taxonomy_term_list:artikkelserier',
-        'taxonomy_term_list:musikk_i_praksis',
-      ])
+      ->addCacheTags($cache_tags)
       ->addCacheContexts([
         'languages:language_content',
         'url.query_args:page',
@@ -68,7 +109,7 @@ final class MusicPracticeController extends ControllerBase {
         'user.permissions',
       ]);
 
-    $categories = $this->loadTerms('musikk_i_praksis', $cacheability);
+    $categories = $topic_vocabulary !== NULL ? $this->loadTerms($topic_vocabulary, $cacheability) : [];
     usort($categories, static function (TermInterface $left, TermInterface $right): int {
       $left_order = array_search($left->label(), self::CATEGORY_ORDER, TRUE);
       $right_order = array_search($right->label(), self::CATEGORY_ORDER, TRUE);
@@ -89,7 +130,7 @@ final class MusicPracticeController extends ControllerBase {
     $category_items = [];
     foreach ($categories as $category) {
       $count = $this->articleIdsForTerm('field_praksis', $category, $cacheability);
-      $url = Url::fromRoute('rockeskolen_structure_qa.music_practice', [], [
+      $url = Url::fromRoute($route, [], [
         'query' => ['tema' => $category->id()],
       ])->toString(TRUE);
       $cacheability->addCacheableDependency($url);
@@ -112,7 +153,9 @@ final class MusicPracticeController extends ControllerBase {
       ])->toString(TRUE);
       $cacheability->addCacheableDependency($url);
       $description = $this->termDescription($series_term);
+      $path = $learning_paths ? $this->learningPath($series_ids, $cacheability) : NULL;
       $series_items[] = [
+        'path' => $path,
         'name' => $series_term->label(),
         'description' => $description !== ''
           ? $description
@@ -125,7 +168,7 @@ final class MusicPracticeController extends ControllerBase {
     $node_storage = $this->entityTypeManager->getStorage('node');
     $query = $node_storage->getQuery()
       ->accessCheck(TRUE)
-      ->condition('type', 'musikk_i_praksis')
+      ->condition('type', $this->bundle)
       ->condition('status', NodeInterface::PUBLISHED)
       ->sort('changed', 'DESC')
       ->sort('nid', 'DESC');
@@ -153,6 +196,9 @@ final class MusicPracticeController extends ControllerBase {
 
     $build = [
       '#theme' => 'rockeskolen_music_practice',
+      '#lead' => $lead,
+      '#learning_paths' => $learning_paths,
+      '#base_path' => Url::fromRoute($route)->toString(),
       '#series' => $series_items,
       '#categories' => $category_items,
       '#active_category' => $active_category?->label(),
@@ -160,7 +206,9 @@ final class MusicPracticeController extends ControllerBase {
       '#cards' => $cards,
       '#pager' => ['#type' => 'pager'],
       '#empty' => $this->t('Det finnes ingen publiserte artikler i dette temaet ennå.'),
-      '#attached' => ['library' => ['rockeskolen_structure_qa/music-practice']],
+      '#attached' => ['library' => $learning_paths
+        ? ['rockeskolen_structure_qa/music-practice', 'rockeskolen_structure_qa/theory-paths']
+        : ['rockeskolen_structure_qa/music-practice']],
     ];
     $cacheability->applyTo($build);
     return $build;
@@ -196,7 +244,7 @@ final class MusicPracticeController extends ControllerBase {
   private function articleIdsForTerm(string $field, TermInterface $term, CacheableMetadata $cacheability): array {
     $ids = $this->entityTypeManager->getStorage('node')->getQuery()
       ->accessCheck(TRUE)
-      ->condition('type', 'musikk_i_praksis')
+      ->condition('type', $this->bundle)
       ->condition('status', NodeInterface::PUBLISHED)
       ->condition("{$field}.target_id", $term->id())
       ->execute();
@@ -209,6 +257,36 @@ final class MusicPracticeController extends ControllerBase {
       }
     }
     return array_values(array_unique($accessible_ids));
+  }
+
+  /**
+   * Summarises a series as a learning path: parts, interactive parts, part 1.
+   */
+  private function learningPath(array $ids, CacheableMetadata $cacheability): ?array {
+    $parts = array_values($this->entityTypeManager->getStorage('node')->loadMultiple($ids));
+    if ($parts === []) {
+      return NULL;
+    }
+    usort($parts, 'rockeskolen_structure_qa_compare_parts');
+    $total = count($parts);
+    $interactive = count(array_filter($parts, static fn(NodeInterface $node): bool =>
+      $node->hasField('field_body') && str_contains((string) $node->get('field_body')->value, '<iframe')));
+    $meta = $total === 1 ? '1 del' : $total . ' deler';
+    if ($interactive === $total) {
+      $meta .= $total === 1 ? ' · med interaktive eksempler' : ' · alle med interaktive eksempler';
+    }
+    elseif ($interactive > 0) {
+      $meta .= ' · ' . $interactive . ' med interaktive eksempler';
+    }
+    $first = $this->translatedNode($parts[0]);
+    $first_url = $first->toUrl()->toString(TRUE);
+    $cacheability->addCacheableDependency($first_url);
+    $title = trim((string) preg_replace('/^[\s\x{FE0F}\x{200D}\p{So}\p{Sk}]+|[\s\x{FE0F}\x{200D}\p{So}\p{Sk}]+$/u', '', $first->label())) ?: $first->label();
+    return [
+      'meta' => $meta,
+      'first_url' => $first_url->getGeneratedUrl(),
+      'first_title' => $title,
+    ];
   }
 
   /**

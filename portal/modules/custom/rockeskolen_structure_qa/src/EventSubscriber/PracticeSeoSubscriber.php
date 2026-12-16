@@ -25,6 +25,9 @@ final class PracticeSeoSubscriber implements EventSubscriberInterface {
     if ($route === 'rockeskolen_structure_qa.music_practice') {
       $description = 'Praktiske guider om låtskriving, musikkproduksjon, utgivelse, markedsføring, rettigheter og økonomi.';
     }
+    elseif ($route === 'rockeskolen_structure_qa.music_perspective') {
+      $description = 'Musikkhistorie, sjangre og tradisjoner – om hvordan musikken har utviklet seg, og hva som former den i dag.';
+    }
     elseif ($route === 'rockeskolen_structure_qa.article_series') {
       $term = $request->attributes->get('taxonomy_term');
       if ($term instanceof TermInterface) {
