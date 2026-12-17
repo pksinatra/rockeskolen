@@ -45,7 +45,7 @@ function rs_tools(): array {
             'title' => 'JamLab', 'slug' => 'jamlab', 'category' => 'Instrument',
             'product_status' => 'Ny', 'app_url' => '/tools/jamlab/', 'cta_label' => 'Spill med bandet',
             'short_description' => 'Spill med trommer, bass og piano i hvilken som helst toneart. Akkorden du skal ta lyser opp i takt.',
-            'body' => "Velg en låt og trykk Spill, så teller bandet opp. Akkorden du skal ta lyser opp i takt, og en kort lapp forklarer hvorfor den låter som den gjør. Bytt toneart når du vil, også midt i låta. Gitarister får grep og forslag til kapo etter nivå.\n\nGratis: tre låter. Med VIP får du alle låtene, låtredigereren og deling med elever.",
+            'body' => "Velg en låt og trykk Spill, så teller bandet opp. Akkorden du skal ta lyser opp i takt, og en kort lapp forklarer hvorfor den låter som den gjør. Bytt toneart når du vil, også midt i låta. Gitarister får grep og forslag til kapo etter nivå.\n\nGratis: tre låter. Med VIP får du alle låtene, låtredigereren med egne låter lagret på kontoen, og spillelister du kan dele med elevene med én lenke.",
             'show_on_home' => false, 'sort_order' => 63,
         ],
 
