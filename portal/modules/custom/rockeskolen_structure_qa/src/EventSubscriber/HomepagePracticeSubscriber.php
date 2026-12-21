@@ -50,6 +50,17 @@ HTML;
       $feature = (string) ob_get_clean() . $feature;
     }
 
+    // Reklame for JamLab, rett etter Musikkstudio.
+    $jamlabFile = DRUPAL_ROOT . '/../includes/jamlab-promo.php';
+    if (is_file($jamlabFile)) {
+      ob_start();
+      include $jamlabFile;
+      $jamlab = (string) ob_get_clean();
+      $feature = str_contains($feature, '<section class="rs-home-practice"')
+        ? str_replace('<section class="rs-home-practice"', $jamlab . '<section class="rs-home-practice"', $feature)
+        : $feature . $jamlab;
+    }
+
     $updated = preg_replace(
       '/(<a class="rs-symbol-feature")/i',
       $feature . '$1',
