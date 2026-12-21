@@ -701,7 +701,7 @@ HTML;
     return '<section class="rs-tool-catalog" data-rockeskolen-tool-catalog aria-labelledby="rs-tool-catalog-title">'
       . '<div class="rs-tool-catalog-head"><p class="rs-kicker">Rockeskolen Tools</p><h2 id="rs-tool-catalog-title">' . $escape($title) . '</h2>'
       . '<p>Én samlet oversikt – samme verktøy på Rockeskolen og i musikkportalen.</p>'
-      . '<p class="rs-tool-vip-note">Grunnfunksjonene er gratis. VIP låser opp alle akkorder, skalaer og funksjoner for 39,90 kr/mnd eller 299 kr/år. '
+      . '<p class="rs-tool-vip-note">Grunnfunksjonene er gratis. VIP låser opp alle akkorder, skalaer og funksjoner. '
       . '<a href="https://rockeskolen.com/members/upgrade.php">Bli VIP</a></p></div>'
       . '<div class="rs-tool-grid">' . $cards . '</div></section>';
   }
