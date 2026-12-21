@@ -1,0 +1,9 @@
+Drum samples in this folder
+
+Source: AVL Drumkits 1.1 by Glen MacArthur (AV Linux), "Black Pearl" kit
+        (Pearl drums, Sabian cymbals). Obtained via https://github.com/oramics/sampled
+License: Creative Commons Attribution-ShareAlike 4.0 International (CC BY-SA 4.0)
+         https://creativecommons.org/licenses/by-sa/4.0/
+
+Changes: selected velocity layers, trimmed length with a short fade-out,
+converted from WAV to AAC (.m4a). These edited files are shared under the same license.
